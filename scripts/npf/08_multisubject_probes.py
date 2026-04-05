@@ -147,6 +147,8 @@ def main() -> None:
         ("linear_latent",    all_latent, "linear", {}),
         ("lkl_latent",       all_latent, "lkl",
          {"proj_dim": 64, "kan_hidden_dim": 32, "kan_grid_size": 8}),
+        ("lkl_latent_big",   all_latent, "lkl",
+         {"proj_dim": 128, "kan_hidden_dim": 64, "kan_grid_size": 16}),
     ]
 
     print(f"\nTrain: {len(train_idx)} subjects, Val: {len(val_idx)} subjects")
