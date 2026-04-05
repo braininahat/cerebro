@@ -201,6 +201,17 @@ def main() -> None:
         for p, l in zip(all_prev_exp, all_latent)
     ]
 
+    # Closed-form ridge regression for baselines (no SGD noise)
+    from sklearn.linear_model import Ridge
+    def fit_ridge(x_train, y_train, x_val, y_val, alpha=1.0):
+        m = Ridge(alpha=alpha).fit(x_train, y_train)
+        yh = m.predict(x_val)
+        yc = y_val - y_val.mean(0); yhc = yh - yh.mean(0)
+        eps = 1e-8
+        r = (yc * yhc).sum(0) / (yc.std(0) * yhc.std(0) * y_val.shape[0] + eps)
+        mse = float(((y_val - yh) ** 2).mean())
+        return mse, r
+
     # Train and evaluate each feature
     experiments = [
         # (name, feats_list, probe_type, kwargs)
@@ -249,6 +260,23 @@ def main() -> None:
     experiments.append(("linear_joint_isc", all_joint_isc, "linear", {}))
 
     print(f"\nTrain: {len(train_idx)} subjects, Val: {len(val_idx)} subjects")
+
+    # Ridge closed-form on joint features (sanity check without SGD)
+    x_tr = assemble(train_idx, all_joint_isc)
+    y_tr = assemble(train_idx, all_exp)
+    x_va = assemble(val_idx, all_joint_isc)
+    y_va = assemble(val_idx, all_exp)
+    # Z-score using train stats
+    x_mean, x_std = x_tr.mean(0), x_tr.std(0) + 1e-8
+    y_mean, y_std = y_tr.mean(0), y_tr.std(0) + 1e-8
+    x_tr_z = (x_tr - x_mean) / x_std
+    y_tr_z = (y_tr - y_mean) / y_std
+    x_va_z = (x_va - x_mean) / x_std
+    y_va_z = (y_va - y_mean) / y_std
+    for alpha in [0.1, 1.0, 10.0, 100.0, 1000.0]:
+        mse_r, r_ch = fit_ridge(x_tr_z, y_tr_z, x_va_z, y_va_z, alpha=alpha)
+        print(f"  ridge(alpha={alpha:>6}): mse={mse_r:.3f}, |r|={np.nanmean(np.abs(r_ch)):.3f}")
+
     results = []
     for name, feats, ptype, kwargs in experiments:
         x_train = assemble(train_idx, feats)
