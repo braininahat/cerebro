@@ -180,10 +180,18 @@ def main() -> None:
     ]
     # AR(1) residuals: exp[t] - exp[t-1]. If TRIBE predicts residuals, it has real info.
     all_residuals = [e - p for e, p in zip(all_exp, all_prev_exp_ar1)]
-    # Joint features: prev_exp + scalp + latent (prediction informed by all)
+    # Joint features
     all_joint = [
         np.concatenate([p, s, l], axis=1)
         for p, s, l in zip(all_prev_exp, all_scalp, all_latent)
+    ]
+    all_ar_scalp = [
+        np.concatenate([p, s], axis=1)
+        for p, s in zip(all_prev_exp, all_scalp)
+    ]
+    all_ar_latent = [
+        np.concatenate([p, l], axis=1)
+        for p, l in zip(all_prev_exp, all_latent)
     ]
 
     # Train and evaluate each feature
@@ -205,6 +213,8 @@ def main() -> None:
         ("lkl_joint",        all_joint,   "lkl",
          {"proj_dim": 96, "kan_hidden_dim": 48, "kan_grid_size": 8}),
         ("linear_joint",     all_joint,   "linear", {}),
+        ("linear_ar_scalp",  all_ar_scalp, "linear", {}),
+        ("linear_ar_latent", all_ar_latent, "linear", {}),
     ]
 
     # Replace targets with AR(1) residuals (what's left after temporal persistence)
