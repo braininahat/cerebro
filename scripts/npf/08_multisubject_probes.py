@@ -238,7 +238,7 @@ def main() -> None:
             L.seed_everything(args.seed + seed, verbose=False)
             model = ProbeTrainer(
                 input_dim=x_train.shape[1], output_dim=y_train.shape[1],
-                probe_type=ptype, lr=args.lr, weight_decay=1e-2,
+                probe_type=ptype, lr=args.lr, weight_decay=0.1,
                 **kwargs,
             )
             trainer = L.Trainer(
