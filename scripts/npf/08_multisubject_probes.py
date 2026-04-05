@@ -82,6 +82,8 @@ def main() -> None:
     parser.add_argument("--min-age", type=float, default=0.0, help="0 = no filter")
     parser.add_argument("--max-age", type=float, default=0.0, help="0 = no filter")
     parser.add_argument("--n-seeds", type=int, default=1, help="Ensemble across N seeds")
+    parser.add_argument("--target", choices=["exp", "residual"], default="exp",
+                        help="'exp' = raw exponent, 'residual' = after AR(1) subtraction")
     parser.add_argument("--output-metric", choices=["mean_abs_r", "mean_r"], default=None,
                         help="If set, print ONLY the best probe's metric (for autoresearch verify).")
     args = parser.parse_args()
@@ -171,6 +173,8 @@ def main() -> None:
     all_prev_exp = [
         np.concatenate([e[:1], e[:-1]], axis=0) for e in all_exp
     ]
+    # AR(1) residuals: exp[t] - exp[t-1]. If TRIBE predicts residuals, it has real info.
+    all_residuals = [e - p for e, p in zip(all_exp, all_prev_exp)]
 
     # Train and evaluate each feature
     experiments = [
@@ -189,13 +193,16 @@ def main() -> None:
         ("linear_prev_exp",  all_prev_exp, "linear", {}),
     ]
 
+    # Replace targets with AR(1) residuals (what's left after temporal persistence)
+    all_exp_residual = all_residuals
+
     print(f"\nTrain: {len(train_idx)} subjects, Val: {len(val_idx)} subjects")
     results = []
     for name, feats, ptype, kwargs in experiments:
         x_train = assemble(train_idx, feats)
-        y_train = assemble(train_idx, all_exp)
+        y_train = assemble(train_idx, all_exp if args.target == "exp" else all_exp_residual)
         x_val = assemble(val_idx, feats)
-        y_val = assemble(val_idx, all_exp)
+        y_val = assemble(val_idx, all_exp if args.target == "exp" else all_exp_residual)
 
         # z-score using train stats
         x_mean, x_std = x_train.mean(0), x_train.std(0) + 1e-8
