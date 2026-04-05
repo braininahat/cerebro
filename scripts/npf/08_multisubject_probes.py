@@ -175,7 +175,7 @@ def main() -> None:
 
     all_prev_exp_ar1 = [_shift(e, 1) for e in all_exp]  # (T, 128) for residuals
     all_prev_exp = [
-        np.concatenate([_shift(e, 1), _shift(e, 2), _shift(e, 3)], axis=1)
+        np.concatenate([_shift(e, k) for k in range(1, 6)], axis=1)
         for e in all_exp
     ]
     # AR(1) residuals: exp[t] - exp[t-1]. If TRIBE predicts residuals, it has real info.
