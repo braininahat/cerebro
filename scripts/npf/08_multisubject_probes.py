@@ -62,6 +62,8 @@ def main() -> None:
     parser.add_argument("--batch-size", type=int, default=128)
     parser.add_argument("--lr", type=float, default=3e-3)
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--output-metric", choices=["mean_abs_r", "mean_r"], default=None,
+                        help="If set, print ONLY the best probe's metric (for autoresearch verify).")
     args = parser.parse_args()
 
     L.seed_everything(args.seed)
@@ -106,6 +108,8 @@ def main() -> None:
         lat = resample_latent(latent_raw, T).astype(np.float32)
         scalp = pair.tribe_scalp[:, :128].astype(np.float32)
         exp = pair.eeg_exponents[:, :128].astype(np.float32)
+        # Per-subject z-score of target (removes subject-specific offset & scale)
+        exp = (exp - exp.mean(0, keepdims=True)) / (exp.std(0, keepdims=True) + 1e-8)
         all_latent.append(lat)
         all_scalp.append(scalp)
         all_exp.append(exp)
@@ -201,8 +205,14 @@ def main() -> None:
     print(f"N={len(subject_names)} subjects (train={len(train_idx)}, val={len(val_idx)}) | layer={args.latent_layer}")
     print(f"{'probe':<20} {'params':>8} {'val_mse':>10} {'mean_r':>8} {'mean|r|':>10}")
     print("-" * 75)
-    for r in sorted(results, key=lambda x: x["mean_abs_r"], reverse=True):
+    sorted_results = sorted(results, key=lambda x: x["mean_abs_r"], reverse=True)
+    for r in sorted_results:
         print(f"{r['name']:<20} {r['n_params']:>8} {r['val_mse']:>10.3f} {r['mean_r']:>+8.3f} {r['mean_abs_r']:>10.3f}")
+
+    if args.output_metric is not None:
+        # Print ONLY the best value for autoresearch verify
+        best = max(results, key=lambda x: x[args.output_metric])
+        print(f"METRIC={best[args.output_metric]:.4f}")
 
 
 if __name__ == "__main__":
