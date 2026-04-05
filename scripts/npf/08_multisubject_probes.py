@@ -270,8 +270,9 @@ def main() -> None:
         print(f"{r['name']:<20} {r['n_params']:>8} {r['val_mse']:>10.3f} {r['mean_r']:>+8.3f} {r['mean_abs_r']:>10.3f}")
 
     if args.output_metric is not None:
-        # Print ONLY the best value for autoresearch verify
-        best = max(results, key=lambda x: x[args.output_metric])
+        # Best TRIBE-based probe (exclude AR baselines from the METRIC autoresearch tracks)
+        tribe_probes = [r for r in results if "prev_exp" not in r["name"]]
+        best = max(tribe_probes, key=lambda x: x[args.output_metric])
         print(f"METRIC={best[args.output_metric]:.4f}")
 
 
