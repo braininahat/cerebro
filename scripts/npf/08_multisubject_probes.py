@@ -81,6 +81,7 @@ def main() -> None:
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--min-age", type=float, default=0.0, help="0 = no filter")
     parser.add_argument("--max-age", type=float, default=0.0, help="0 = no filter")
+    parser.add_argument("--n-seeds", type=int, default=1, help="Ensemble across N seeds")
     parser.add_argument("--output-metric", choices=["mean_abs_r", "mean_r"], default=None,
                         help="If set, print ONLY the best probe's metric (for autoresearch verify).")
     args = parser.parse_args()
@@ -202,29 +203,33 @@ def main() -> None:
         train_loader = D.DataLoader(train_ds, batch_size=args.batch_size, shuffle=True)
         val_loader = D.DataLoader(val_ds, batch_size=args.batch_size)
 
-        model = ProbeTrainer(
-            input_dim=x_train.shape[1], output_dim=y_train.shape[1],
-            probe_type=ptype, lr=args.lr, weight_decay=1e-2,
-            **kwargs,
-        )
-
-        trainer = L.Trainer(
-            max_epochs=args.max_epochs, accelerator="auto", devices=1,
-            enable_progress_bar=False, logger=False, enable_checkpointing=False,
-            log_every_n_steps=50,
-        )
-        trainer.fit(model, train_loader, val_loader)
-
-        # Eval
-        model.eval()
-        with torch.no_grad():
-            all_y, all_yhat = [], []
-            for xb, yb in val_loader:
-                yh = model.probe(xb)
-                all_y.append(yb.numpy())
-                all_yhat.append(yh.numpy())
-            y = np.concatenate(all_y, 0)
-            yh = np.concatenate(all_yhat, 0)
+        # Ensemble: train n_seeds models, average predictions
+        yh_ensemble = None
+        y = None
+        for seed in range(args.n_seeds):
+            L.seed_everything(args.seed + seed, verbose=False)
+            model = ProbeTrainer(
+                input_dim=x_train.shape[1], output_dim=y_train.shape[1],
+                probe_type=ptype, lr=args.lr, weight_decay=1e-2,
+                **kwargs,
+            )
+            trainer = L.Trainer(
+                max_epochs=args.max_epochs, accelerator="auto", devices=1,
+                enable_progress_bar=False, logger=False, enable_checkpointing=False,
+                log_every_n_steps=50,
+            )
+            trainer.fit(model, train_loader, val_loader)
+            model.eval()
+            with torch.no_grad():
+                all_y, all_yhat = [], []
+                for xb, yb in val_loader:
+                    preds = model.probe(xb)
+                    all_y.append(yb.numpy())
+                    all_yhat.append(preds.numpy())
+                y = np.concatenate(all_y, 0)
+                seed_yh = np.concatenate(all_yhat, 0)
+                yh_ensemble = seed_yh if yh_ensemble is None else yh_ensemble + seed_yh
+        yh = yh_ensemble / args.n_seeds
 
         mse = float(((y - yh) ** 2).mean())
         yc = y - y.mean(0); yhc = yh - yh.mean(0)
