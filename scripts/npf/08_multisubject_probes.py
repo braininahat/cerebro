@@ -55,7 +55,7 @@ def find_subjects() -> list[tuple[str, Path, Path]]:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--max-subjects", type=int, default=100)
+    parser.add_argument("--max-subjects", type=int, default=300)
     parser.add_argument("--latent-layer", type=int, default=7)
     parser.add_argument("--val-frac", type=float, default=0.2)
     parser.add_argument("--max-epochs", type=int, default=100)
