@@ -1,0 +1,481 @@
+text	start	duration	sequence_id	sentence
+Today,	11.618	0.35999999999999943	0	 Today, let's have some fun with fractals.
+let's	12.198	0.1999999999999993	0	 Today, let's have some fun with fractals.
+have	12.438	0.1399999999999988	0	 Today, let's have some fun with fractals.
+some	12.618	0.11999999999999922	0	 Today, let's have some fun with fractals.
+fun	12.798	0.16000000000000014	0	 Today, let's have some fun with fractals.
+with	12.998	0.14000000000000057	0	 Today, let's have some fun with fractals.
+fractals.	13.178	0.5199999999999996	0	 Today, let's have some fun with fractals.
+To	14.339	0.09999999999999964	1	To start with, what are fractals?
+start	14.479	0.28000000000000114	1	To start with, what are fractals?
+with,	14.799	0.20000000000000107	1	To start with, what are fractals?
+what	15.279	0.14000000000000057	1	To start with, what are fractals?
+are	15.479	0.10000000000000142	1	To start with, what are fractals?
+fractals?	15.619	0.5199999999999996	1	To start with, what are fractals?
+You've	16.799	0.17999999999999972	2	You've probably seen tons of fractals in nature, but you just did not know that they are fractals.
+probably	17.039	0.4209999999999994	2	You've probably seen tons of fractals in nature, but you just did not know that they are fractals.
+seen	17.52	0.21999999999999886	2	You've probably seen tons of fractals in nature, but you just did not know that they are fractals.
+tons	17.82	0.21999999999999886	2	You've probably seen tons of fractals in nature, but you just did not know that they are fractals.
+of	18.08	0.060000000000002274	2	You've probably seen tons of fractals in nature, but you just did not know that they are fractals.
+fractals	18.18	0.4200000000000017	2	You've probably seen tons of fractals in nature, but you just did not know that they are fractals.
+in	18.64	0.0799999999999983	2	You've probably seen tons of fractals in nature, but you just did not know that they are fractals.
+nature,	18.76	0.35999999999999943	2	You've probably seen tons of fractals in nature, but you just did not know that they are fractals.
+but	19.4	0.10000000000000142	2	You've probably seen tons of fractals in nature, but you just did not know that they are fractals.
+you	19.52	0.10000000000000142	2	You've probably seen tons of fractals in nature, but you just did not know that they are fractals.
+just	19.64	0.16000000000000014	2	You've probably seen tons of fractals in nature, but you just did not know that they are fractals.
+did	19.86	0.120000000000001	2	You've probably seen tons of fractals in nature, but you just did not know that they are fractals.
+not	20.06	0.16000000000000014	2	You've probably seen tons of fractals in nature, but you just did not know that they are fractals.
+know	20.3	0.14000000000000057	2	You've probably seen tons of fractals in nature, but you just did not know that they are fractals.
+that	20.48	0.10099999999999909	2	You've probably seen tons of fractals in nature, but you just did not know that they are fractals.
+they	20.621	0.10000000000000142	2	You've probably seen tons of fractals in nature, but you just did not know that they are fractals.
+are	20.741	0.08000000000000185	2	You've probably seen tons of fractals in nature, but you just did not know that they are fractals.
+fractals.	20.841	0.4800000000000004	2	You've probably seen tons of fractals in nature, but you just did not know that they are fractals.
+One	22.421	0.10000000000000142	3	One example is the fern in this image.
+example	22.581	0.46000000000000085	3	One example is the fern in this image.
+is	23.181	0.05999999999999872	3	One example is the fern in this image.
+the	23.261	0.10000000000000142	3	One example is the fern in this image.
+fern	23.401	0.1999999999999993	3	One example is the fern in this image.
+in	23.641	0.08000000000000185	3	One example is the fern in this image.
+this	23.741	0.1410000000000018	3	One example is the fern in this image.
+image.	23.962	0.3000000000000007	3	One example is the fern in this image.
+Here's	24.842	0.3000000000000007	4	Here's what a whole fern looks like.
+what	25.162	0.120000000000001	4	Here's what a whole fern looks like.
+a	25.322	0.019999999999999574	4	Here's what a whole fern looks like.
+whole	25.402	0.1999999999999993	4	Here's what a whole fern looks like.
+fern	25.642	0.21999999999999886	4	Here's what a whole fern looks like.
+looks	25.902	0.17999999999999972	4	Here's what a whole fern looks like.
+like.	26.142	0.1999999999999993	4	Here's what a whole fern looks like.
+Now	26.983	0.09999999999999787	5	Now if we zoom in to one leaf, look, it looks like the whole fern.
+if	27.143	0.05999999999999872	5	Now if we zoom in to one leaf, look, it looks like the whole fern.
+we	27.223	0.120000000000001	5	Now if we zoom in to one leaf, look, it looks like the whole fern.
+zoom	27.383	0.22000000000000242	5	Now if we zoom in to one leaf, look, it looks like the whole fern.
+in	27.643	0.05999999999999872	5	Now if we zoom in to one leaf, look, it looks like the whole fern.
+to	27.723	0.16000000000000014	5	Now if we zoom in to one leaf, look, it looks like the whole fern.
+one	27.983	0.09999999999999787	5	Now if we zoom in to one leaf, look, it looks like the whole fern.
+leaf,	28.163	0.21999999999999886	5	Now if we zoom in to one leaf, look, it looks like the whole fern.
+look,	28.623	0.21999999999999886	5	Now if we zoom in to one leaf, look, it looks like the whole fern.
+it	29.223	0.060000000000002274	5	Now if we zoom in to one leaf, look, it looks like the whole fern.
+looks	29.323	0.17999999999999972	5	Now if we zoom in to one leaf, look, it looks like the whole fern.
+like	29.523	0.120000000000001	5	Now if we zoom in to one leaf, look, it looks like the whole fern.
+the	29.683	0.08000000000000185	5	Now if we zoom in to one leaf, look, it looks like the whole fern.
+whole	29.803	0.17999999999999972	5	Now if we zoom in to one leaf, look, it looks like the whole fern.
+fern.	30.063	0.3210000000000015	5	Now if we zoom in to one leaf, look, it looks like the whole fern.
+Now	31.084	0.10000000000000142	6	Now let's zoom in even more, and look at this, it looks like the fern again.
+let's	31.244	0.16000000000000014	6	Now let's zoom in even more, and look at this, it looks like the fern again.
+zoom	31.444	0.17999999999999972	6	Now let's zoom in even more, and look at this, it looks like the fern again.
+in	31.664	0.09999999999999787	6	Now let's zoom in even more, and look at this, it looks like the fern again.
+even	31.884	0.17999999999999972	6	Now let's zoom in even more, and look at this, it looks like the fern again.
+more,	32.124	0.259999999999998	6	Now let's zoom in even more, and look at this, it looks like the fern again.
+and	32.624	0.09999999999999432	6	Now let's zoom in even more, and look at this, it looks like the fern again.
+look	32.764	0.1599999999999966	6	Now let's zoom in even more, and look at this, it looks like the fern again.
+at	32.964	0.060000000000002274	6	Now let's zoom in even more, and look at this, it looks like the fern again.
+this,	33.064	0.21999999999999886	6	Now let's zoom in even more, and look at this, it looks like the fern again.
+it	33.485	0.060000000000002274	6	Now let's zoom in even more, and look at this, it looks like the fern again.
+looks	33.585	0.17999999999999972	6	Now let's zoom in even more, and look at this, it looks like the fern again.
+like	33.785	0.12000000000000455	6	Now let's zoom in even more, and look at this, it looks like the fern again.
+the	33.925	0.0800000000000054	6	Now let's zoom in even more, and look at this, it looks like the fern again.
+fern	34.045	0.19999999999999574	6	Now let's zoom in even more, and look at this, it looks like the fern again.
+again.	34.285	0.28000000000000114	6	Now let's zoom in even more, and look at this, it looks like the fern again.
+Some	36.122	0.17999999999999972	7	 Some flowers are also fractal.
+flowers	36.382	0.4410000000000025	7	 Some flowers are also fractal.
+are	36.883	0.0799999999999983	7	 Some flowers are also fractal.
+also	37.063	0.21999999999999886	7	 Some flowers are also fractal.
+fractal.	37.363	0.4399999999999977	7	 Some flowers are also fractal.
+At	38.384	0.060000000000002274	8	At first sight, if we see this bunch of flowers, we can see that the bunch is made up of many small flowers.
+first	38.524	0.21999999999999886	8	At first sight, if we see this bunch of flowers, we can see that the bunch is made up of many small flowers.
+sight,	38.804	0.23999999999999488	8	At first sight, if we see this bunch of flowers, we can see that the bunch is made up of many small flowers.
+if	39.184	0.0800000000000054	8	At first sight, if we see this bunch of flowers, we can see that the bunch is made up of many small flowers.
+we	39.305	0.0799999999999983	8	At first sight, if we see this bunch of flowers, we can see that the bunch is made up of many small flowers.
+see	39.425	0.12000000000000455	8	At first sight, if we see this bunch of flowers, we can see that the bunch is made up of many small flowers.
+this	39.585	0.11999999999999744	8	At first sight, if we see this bunch of flowers, we can see that the bunch is made up of many small flowers.
+bunch	39.765	0.20000000000000284	8	At first sight, if we see this bunch of flowers, we can see that the bunch is made up of many small flowers.
+of	40.005	0.0799999999999983	8	At first sight, if we see this bunch of flowers, we can see that the bunch is made up of many small flowers.
+flowers,	40.125	0.4399999999999977	8	At first sight, if we see this bunch of flowers, we can see that the bunch is made up of many small flowers.
+we	40.806	0.0800000000000054	8	At first sight, if we see this bunch of flowers, we can see that the bunch is made up of many small flowers.
+can	40.906	0.14000000000000057	8	At first sight, if we see this bunch of flowers, we can see that the bunch is made up of many small flowers.
+see	41.086	0.12000000000000455	8	At first sight, if we see this bunch of flowers, we can see that the bunch is made up of many small flowers.
+that	41.226	0.11999999999999744	8	At first sight, if we see this bunch of flowers, we can see that the bunch is made up of many small flowers.
+the	41.366	0.0799999999999983	8	At first sight, if we see this bunch of flowers, we can see that the bunch is made up of many small flowers.
+bunch	41.486	0.22000000000000597	8	At first sight, if we see this bunch of flowers, we can see that the bunch is made up of many small flowers.
+is	41.766	0.0799999999999983	8	At first sight, if we see this bunch of flowers, we can see that the bunch is made up of many small flowers.
+made	41.887	0.14000000000000057	8	At first sight, if we see this bunch of flowers, we can see that the bunch is made up of many small flowers.
+up	42.067	0.060000000000002274	8	At first sight, if we see this bunch of flowers, we can see that the bunch is made up of many small flowers.
+of	42.187	0.060000000000002274	8	At first sight, if we see this bunch of flowers, we can see that the bunch is made up of many small flowers.
+many	42.327	0.20000000000000284	8	At first sight, if we see this bunch of flowers, we can see that the bunch is made up of many small flowers.
+small	42.607	0.28000000000000114	8	At first sight, if we see this bunch of flowers, we can see that the bunch is made up of many small flowers.
+flowers.	42.927	0.40100000000000335	8	At first sight, if we see this bunch of flowers, we can see that the bunch is made up of many small flowers.
+But	43.908	0.10000000000000142	9	But actually, if you look closer, each of the small flowers is made up of even smaller portions.
+actually,	44.088	0.40099999999999625	9	But actually, if you look closer, each of the small flowers is made up of even smaller portions.
+if	44.649	0.060000000000002274	9	But actually, if you look closer, each of the small flowers is made up of even smaller portions.
+you	44.749	0.09999999999999432	9	But actually, if you look closer, each of the small flowers is made up of even smaller portions.
+look	44.889	0.1599999999999966	9	But actually, if you look closer, each of the small flowers is made up of even smaller portions.
+closer,	45.089	0.4200000000000017	9	But actually, if you look closer, each of the small flowers is made up of even smaller portions.
+each	45.95	0.14000000000000057	9	But actually, if you look closer, each of the small flowers is made up of even smaller portions.
+of	46.13	0.05999999999999517	9	But actually, if you look closer, each of the small flowers is made up of even smaller portions.
+the	46.23	0.0800000000000054	9	But actually, if you look closer, each of the small flowers is made up of even smaller portions.
+small	46.37	0.2600000000000051	9	But actually, if you look closer, each of the small flowers is made up of even smaller portions.
+flowers	46.69	0.4410000000000025	9	But actually, if you look closer, each of the small flowers is made up of even smaller portions.
+is	47.491	0.0799999999999983	9	But actually, if you look closer, each of the small flowers is made up of even smaller portions.
+made	47.611	0.14000000000000057	9	But actually, if you look closer, each of the small flowers is made up of even smaller portions.
+up	47.791	0.0800000000000054	9	But actually, if you look closer, each of the small flowers is made up of even smaller portions.
+of	47.911	0.05999999999999517	9	But actually, if you look closer, each of the small flowers is made up of even smaller portions.
+even	48.151	0.2009999999999934	9	But actually, if you look closer, each of the small flowers is made up of even smaller portions.
+smaller	48.432	0.4199999999999946	9	But actually, if you look closer, each of the small flowers is made up of even smaller portions.
+portions.	48.912	0.46000000000000085	9	But actually, if you look closer, each of the small flowers is made up of even smaller portions.
+Just	50.073	0.20000000000000284	10	Just the same way that each portion makes up the small flowers, each small flower also makes up the whole bunch.
+the	50.313	0.0799999999999983	10	Just the same way that each portion makes up the small flowers, each small flower also makes up the whole bunch.
+same	50.453	0.17999999999999972	10	Just the same way that each portion makes up the small flowers, each small flower also makes up the whole bunch.
+way	50.673	0.11999999999999744	10	Just the same way that each portion makes up the small flowers, each small flower also makes up the whole bunch.
+that	50.833	0.12100000000000222	10	Just the same way that each portion makes up the small flowers, each small flower also makes up the whole bunch.
+each	51.074	0.14000000000000057	10	Just the same way that each portion makes up the small flowers, each small flower also makes up the whole bunch.
+portion	51.314	0.3400000000000034	10	Just the same way that each portion makes up the small flowers, each small flower also makes up the whole bunch.
+makes	51.714	0.17999999999999972	10	Just the same way that each portion makes up the small flowers, each small flower also makes up the whole bunch.
+up	51.934	0.0800000000000054	10	Just the same way that each portion makes up the small flowers, each small flower also makes up the whole bunch.
+the	52.034	0.0799999999999983	10	Just the same way that each portion makes up the small flowers, each small flower also makes up the whole bunch.
+small	52.174	0.2610000000000028	10	Just the same way that each portion makes up the small flowers, each small flower also makes up the whole bunch.
+flowers,	52.475	0.4399999999999977	10	Just the same way that each portion makes up the small flowers, each small flower also makes up the whole bunch.
+each	53.395	0.16099999999999426	10	Just the same way that each portion makes up the small flowers, each small flower also makes up the whole bunch.
+small	53.636	0.3200000000000003	10	Just the same way that each portion makes up the small flowers, each small flower also makes up the whole bunch.
+flower	54.036	0.35999999999999943	10	Just the same way that each portion makes up the small flowers, each small flower also makes up the whole bunch.
+also	54.656	0.22100000000000364	10	Just the same way that each portion makes up the small flowers, each small flower also makes up the whole bunch.
+makes	54.917	0.1599999999999966	10	Just the same way that each portion makes up the small flowers, each small flower also makes up the whole bunch.
+up	55.137	0.060000000000002274	10	Just the same way that each portion makes up the small flowers, each small flower also makes up the whole bunch.
+the	55.237	0.0799999999999983	10	Just the same way that each portion makes up the small flowers, each small flower also makes up the whole bunch.
+whole	55.357	0.17999999999999972	10	Just the same way that each portion makes up the small flowers, each small flower also makes up the whole bunch.
+bunch.	55.597	0.29999999999999716	10	Just the same way that each portion makes up the small flowers, each small flower also makes up the whole bunch.
+So	56.558	0.11999999999999744	11	So each of these smaller portions is in fact similar to each of the flowers and even to the bunch.
+each	56.738	0.14000000000000057	11	So each of these smaller portions is in fact similar to each of the flowers and even to the bunch.
+of	56.918	0.060000000000002274	11	So each of these smaller portions is in fact similar to each of the flowers and even to the bunch.
+these	57.018	0.14000000000000057	11	So each of these smaller portions is in fact similar to each of the flowers and even to the bunch.
+smaller	57.218	0.3609999999999971	11	So each of these smaller portions is in fact similar to each of the flowers and even to the bunch.
+portions	57.619	0.4799999999999969	11	So each of these smaller portions is in fact similar to each of the flowers and even to the bunch.
+is	58.319	0.0799999999999983	11	So each of these smaller portions is in fact similar to each of the flowers and even to the bunch.
+in	58.459	0.05999999999999517	11	So each of these smaller portions is in fact similar to each of the flowers and even to the bunch.
+fact	58.599	0.2610000000000028	11	So each of these smaller portions is in fact similar to each of the flowers and even to the bunch.
+similar	59.04	0.3400000000000034	11	So each of these smaller portions is in fact similar to each of the flowers and even to the bunch.
+to	59.42	0.0799999999999983	11	So each of these smaller portions is in fact similar to each of the flowers and even to the bunch.
+each	59.56	0.14000000000000057	11	So each of these smaller portions is in fact similar to each of the flowers and even to the bunch.
+of	59.74	0.05999999999999517	11	So each of these smaller portions is in fact similar to each of the flowers and even to the bunch.
+the	59.82	0.0799999999999983	11	So each of these smaller portions is in fact similar to each of the flowers and even to the bunch.
+flowers	59.96	0.4410000000000025	11	So each of these smaller portions is in fact similar to each of the flowers and even to the bunch.
+and	60.481	0.0799999999999983	11	So each of these smaller portions is in fact similar to each of the flowers and even to the bunch.
+even	60.681	0.1600000000000037	11	So each of these smaller portions is in fact similar to each of the flowers and even to the bunch.
+to	60.901	0.0799999999999983	11	So each of these smaller portions is in fact similar to each of the flowers and even to the bunch.
+the	61.001	0.0800000000000054	11	So each of these smaller portions is in fact similar to each of the flowers and even to the bunch.
+bunch.	61.121	0.2809999999999988	11	So each of these smaller portions is in fact similar to each of the flowers and even to the bunch.
+This	62.082	0.11999999999999744	12	This is also an example of a fractal pattern.
+is	62.262	0.0799999999999983	12	This is also an example of a fractal pattern.
+also	62.462	0.24099999999999966	12	This is also an example of a fractal pattern.
+an	62.743	0.05999999999999517	12	This is also an example of a fractal pattern.
+example	62.863	0.3999999999999986	12	This is also an example of a fractal pattern.
+of	63.303	0.060000000000002274	12	This is also an example of a fractal pattern.
+a	63.403	0.03999999999999915	12	This is also an example of a fractal pattern.
+fractal	63.483	0.38000000000000256	12	This is also an example of a fractal pattern.
+pattern.	63.904	0.38000000000000256	12	This is also an example of a fractal pattern.
+Another	66.767	0.29999999999999716	13	 Another fractal is a broccoli.
+fractal	67.107	0.4000000000000057	13	 Another fractal is a broccoli.
+is	67.547	0.060000000000002274	13	 Another fractal is a broccoli.
+a	67.667	0.01999999999999602	13	 Another fractal is a broccoli.
+broccoli.	67.748	0.5	13	 Another fractal is a broccoli.
+And	68.808	0.09999999999999432	14	And don't we all really love broccoli?
+don't	68.948	0.18000000000000682	14	And don't we all really love broccoli?
+we	69.168	0.09999999999999432	14	And don't we all really love broccoli?
+all	69.308	0.11999999999999034	14	And don't we all really love broccoli?
+really	69.548	0.5010000000000048	14	And don't we all really love broccoli?
+love	70.149	0.20000000000000284	14	And don't we all really love broccoli?
+broccoli?	70.389	0.5799999999999983	14	And don't we all really love broccoli?
+As	71.749	0.08100000000000307	15	As you can see, each of the heads of the broccoli resembles a vegetable as a whole.
+you	71.87	0.09999999999999432	15	As you can see, each of the heads of the broccoli resembles a vegetable as a whole.
+can	72.01	0.11999999999999034	15	As you can see, each of the heads of the broccoli resembles a vegetable as a whole.
+see,	72.17	0.4200000000000017	15	As you can see, each of the heads of the broccoli resembles a vegetable as a whole.
+each	72.61	0.14000000000000057	15	As you can see, each of the heads of the broccoli resembles a vegetable as a whole.
+of	72.79	0.05999999999998806	15	As you can see, each of the heads of the broccoli resembles a vegetable as a whole.
+the	72.87	0.0799999999999983	15	As you can see, each of the heads of the broccoli resembles a vegetable as a whole.
+heads	72.99	0.1600000000000108	15	As you can see, each of the heads of the broccoli resembles a vegetable as a whole.
+of	73.19	0.04000000000000625	15	As you can see, each of the heads of the broccoli resembles a vegetable as a whole.
+the	73.27	0.060000000000002274	15	As you can see, each of the heads of the broccoli resembles a vegetable as a whole.
+broccoli	73.37	0.35999999999999943	15	As you can see, each of the heads of the broccoli resembles a vegetable as a whole.
+resembles	73.77	0.4410000000000025	15	As you can see, each of the heads of the broccoli resembles a vegetable as a whole.
+a	74.271	0.04000000000000625	15	As you can see, each of the heads of the broccoli resembles a vegetable as a whole.
+vegetable	74.351	0.4200000000000017	15	As you can see, each of the heads of the broccoli resembles a vegetable as a whole.
+as	74.791	0.0799999999999983	15	As you can see, each of the heads of the broccoli resembles a vegetable as a whole.
+a	74.911	0.01999999999999602	15	As you can see, each of the heads of the broccoli resembles a vegetable as a whole.
+whole.	74.991	0.23999999999999488	15	As you can see, each of the heads of the broccoli resembles a vegetable as a whole.
+Now	76.252	0.12000000000000455	16	Now that you've seen these examples of fractals, you can probably spot your next fractal in nature by yourself.
+that	76.432	0.09999999999999432	16	Now that you've seen these examples of fractals, you can probably spot your next fractal in nature by yourself.
+you've	76.572	0.20000000000000284	16	Now that you've seen these examples of fractals, you can probably spot your next fractal in nature by yourself.
+seen	76.812	0.21999999999999886	16	Now that you've seen these examples of fractals, you can probably spot your next fractal in nature by yourself.
+these	77.112	0.18000000000000682	16	Now that you've seen these examples of fractals, you can probably spot your next fractal in nature by yourself.
+examples	77.352	0.4399999999999977	16	Now that you've seen these examples of fractals, you can probably spot your next fractal in nature by yourself.
+of	77.832	0.060000000000002274	16	Now that you've seen these examples of fractals, you can probably spot your next fractal in nature by yourself.
+fractals,	77.932	0.5010000000000048	16	Now that you've seen these examples of fractals, you can probably spot your next fractal in nature by yourself.
+you	78.673	0.09999999999999432	16	Now that you've seen these examples of fractals, you can probably spot your next fractal in nature by yourself.
+can	78.813	0.09999999999999432	16	Now that you've seen these examples of fractals, you can probably spot your next fractal in nature by yourself.
+probably	78.973	0.4399999999999977	16	Now that you've seen these examples of fractals, you can probably spot your next fractal in nature by yourself.
+spot	79.513	0.3199999999999932	16	Now that you've seen these examples of fractals, you can probably spot your next fractal in nature by yourself.
+your	79.873	0.11999999999999034	16	Now that you've seen these examples of fractals, you can probably spot your next fractal in nature by yourself.
+next	80.074	0.21999999999999886	16	Now that you've seen these examples of fractals, you can probably spot your next fractal in nature by yourself.
+fractal	80.354	0.4399999999999977	16	Now that you've seen these examples of fractals, you can probably spot your next fractal in nature by yourself.
+in	80.954	0.0800000000000125	16	Now that you've seen these examples of fractals, you can probably spot your next fractal in nature by yourself.
+nature	81.094	0.38000000000000966	16	Now that you've seen these examples of fractals, you can probably spot your next fractal in nature by yourself.
+by	81.654	0.12000000000000455	16	Now that you've seen these examples of fractals, you can probably spot your next fractal in nature by yourself.
+yourself.	81.814	0.4410000000000025	16	Now that you've seen these examples of fractals, you can probably spot your next fractal in nature by yourself.
+So	83.035	0.12000000000000455	17	So what exactly are fractals?
+what	83.195	0.14000000000000057	17	So what exactly are fractals?
+exactly	83.395	0.4000000000000057	17	So what exactly are fractals?
+are	83.915	0.09999999999999432	17	So what exactly are fractals?
+fractals?	84.055	0.5009999999999906	17	So what exactly are fractals?
+The	85.076	0.0800000000000125	18	The word fractals comes from the Latin verb to break.
+word	85.196	0.1599999999999966	18	The word fractals comes from the Latin verb to break.
+fractals	85.416	0.5	18	The word fractals comes from the Latin verb to break.
+comes	85.976	0.18000000000000682	18	The word fractals comes from the Latin verb to break.
+from	86.196	0.14100000000000534	18	The word fractals comes from the Latin verb to break.
+the	86.357	0.09999999999999432	18	The word fractals comes from the Latin verb to break.
+Latin	86.517	0.29999999999999716	18	The word fractals comes from the Latin verb to break.
+verb	86.877	0.21999999999999886	18	The word fractals comes from the Latin verb to break.
+to	87.137	0.0799999999999983	18	The word fractals comes from the Latin verb to break.
+break.	87.257	0.2599999999999909	18	The word fractals comes from the Latin verb to break.
+Fractals	88.077	0.4210000000000065	19	Fractals are geometric patterns in which every smaller part of the structure is similar to the whole.
+are	88.538	0.0799999999999983	19	Fractals are geometric patterns in which every smaller part of the structure is similar to the whole.
+geometric	88.638	0.519999999999996	19	Fractals are geometric patterns in which every smaller part of the structure is similar to the whole.
+patterns	89.218	0.4399999999999977	19	Fractals are geometric patterns in which every smaller part of the structure is similar to the whole.
+in	89.798	0.060000000000002274	19	Fractals are geometric patterns in which every smaller part of the structure is similar to the whole.
+which	89.898	0.1600000000000108	19	Fractals are geometric patterns in which every smaller part of the structure is similar to the whole.
+every	90.238	0.24099999999999966	19	Fractals are geometric patterns in which every smaller part of the structure is similar to the whole.
+smaller	90.579	0.4000000000000057	19	Fractals are geometric patterns in which every smaller part of the structure is similar to the whole.
+part	91.039	0.1599999999999966	19	Fractals are geometric patterns in which every smaller part of the structure is similar to the whole.
+of	91.219	0.060000000000002274	19	Fractals are geometric patterns in which every smaller part of the structure is similar to the whole.
+the	91.319	0.09999999999999432	19	Fractals are geometric patterns in which every smaller part of the structure is similar to the whole.
+structure	91.459	0.45999999999999375	19	Fractals are geometric patterns in which every smaller part of the structure is similar to the whole.
+is	92.099	0.060000000000002274	19	Fractals are geometric patterns in which every smaller part of the structure is similar to the whole.
+similar	92.219	0.3610000000000042	19	Fractals are geometric patterns in which every smaller part of the structure is similar to the whole.
+to	92.64	0.09999999999999432	19	Fractals are geometric patterns in which every smaller part of the structure is similar to the whole.
+the	92.76	0.0799999999999983	19	Fractals are geometric patterns in which every smaller part of the structure is similar to the whole.
+whole.	92.9	0.23999999999999488	19	Fractals are geometric patterns in which every smaller part of the structure is similar to the whole.
+How	94.52	0.0799999999999983	20	 How do we actually create a fractal?
+do	94.64	0.0799999999999983	20	 How do we actually create a fractal?
+we	94.76	0.0799999999999983	20	 How do we actually create a fractal?
+actually	94.88	0.2600000000000051	20	 How do we actually create a fractal?
+create	95.18	0.340999999999994	20	 How do we actually create a fractal?
+a	95.561	0.03999999999999204	20	 How do we actually create a fractal?
+fractal?	95.641	0.4399999999999977	20	 How do we actually create a fractal?
+Let's	96.601	0.1599999999999966	21	Let's first look at the Sierpinski triangle.
+first	96.821	0.20000000000000284	21	Let's first look at the Sierpinski triangle.
+look	97.061	0.13999999999998636	21	Let's first look at the Sierpinski triangle.
+at	97.241	0.04099999999999682	21	Let's first look at the Sierpinski triangle.
+the	97.322	0.09999999999999432	21	Let's first look at the Sierpinski triangle.
+Sierpinski	97.462	0.519999999999996	21	Let's first look at the Sierpinski triangle.
+triangle.	98.022	0.4399999999999977	21	Let's first look at the Sierpinski triangle.
+It	99.143	0.060000000000002274	22	It does look complicated, but we can create this in a few simple steps.
+does	99.243	0.18000000000000682	22	It does look complicated, but we can create this in a few simple steps.
+look	99.463	0.14000000000000057	22	It does look complicated, but we can create this in a few simple steps.
+complicated,	99.643	0.5999999999999943	22	It does look complicated, but we can create this in a few simple steps.
+but	100.443	0.12000000000000455	22	It does look complicated, but we can create this in a few simple steps.
+we	100.603	0.0800000000000125	22	It does look complicated, but we can create this in a few simple steps.
+can	100.723	0.12000000000000455	22	It does look complicated, but we can create this in a few simple steps.
+create	100.883	0.2610000000000099	22	It does look complicated, but we can create this in a few simple steps.
+this	101.164	0.14000000000000057	22	It does look complicated, but we can create this in a few simple steps.
+in	101.344	0.060000000000002274	22	It does look complicated, but we can create this in a few simple steps.
+a	101.444	0.03999999999999204	22	It does look complicated, but we can create this in a few simple steps.
+few	101.524	0.1599999999999966	22	It does look complicated, but we can create this in a few simple steps.
+simple	101.724	0.3199999999999932	22	It does look complicated, but we can create this in a few simple steps.
+steps.	102.084	0.3400000000000034	22	It does look complicated, but we can create this in a few simple steps.
+Let's	103.345	0.18000000000000682	23	Let's start with a black triangle.
+start	103.585	0.2400000000000091	23	Let's start with a black triangle.
+with	103.885	0.09999999999999432	23	Let's start with a black triangle.
+a	104.045	0.03999999999999204	23	Let's start with a black triangle.
+black	104.125	0.23999999999999488	23	Let's start with a black triangle.
+triangle.	104.405	0.4410000000000025	23	Let's start with a black triangle.
+We	105.486	0.0799999999999983	24	We can mark the center of each side of the triangle and connect the dots to make a new upside down triangle.
+can	105.606	0.10000000000000853	24	We can mark the center of each side of the triangle and connect the dots to make a new upside down triangle.
+mark	105.746	0.18000000000000682	24	We can mark the center of each side of the triangle and connect the dots to make a new upside down triangle.
+the	105.966	0.10000000000000853	24	We can mark the center of each side of the triangle and connect the dots to make a new upside down triangle.
+center	106.126	0.37999999999999545	24	We can mark the center of each side of the triangle and connect the dots to make a new upside down triangle.
+of	106.627	0.060000000000002274	24	We can mark the center of each side of the triangle and connect the dots to make a new upside down triangle.
+each	106.787	0.14000000000000057	24	We can mark the center of each side of the triangle and connect the dots to make a new upside down triangle.
+side	107.007	0.1599999999999966	24	We can mark the center of each side of the triangle and connect the dots to make a new upside down triangle.
+of	107.187	0.060000000000002274	24	We can mark the center of each side of the triangle and connect the dots to make a new upside down triangle.
+the	107.267	0.0799999999999983	24	We can mark the center of each side of the triangle and connect the dots to make a new upside down triangle.
+triangle	107.387	0.480000000000004	24	We can mark the center of each side of the triangle and connect the dots to make a new upside down triangle.
+and	108.127	0.10000000000000853	24	We can mark the center of each side of the triangle and connect the dots to make a new upside down triangle.
+connect	108.287	0.340999999999994	24	We can mark the center of each side of the triangle and connect the dots to make a new upside down triangle.
+the	108.668	0.0799999999999983	24	We can mark the center of each side of the triangle and connect the dots to make a new upside down triangle.
+dots	108.788	0.28000000000000114	24	We can mark the center of each side of the triangle and connect the dots to make a new upside down triangle.
+to	109.148	0.0799999999999983	24	We can mark the center of each side of the triangle and connect the dots to make a new upside down triangle.
+make	109.268	0.1799999999999926	24	We can mark the center of each side of the triangle and connect the dots to make a new upside down triangle.
+a	109.488	0.04000000000000625	24	We can mark the center of each side of the triangle and connect the dots to make a new upside down triangle.
+new	109.608	0.14000000000000057	24	We can mark the center of each side of the triangle and connect the dots to make a new upside down triangle.
+upside	109.888	0.3199999999999932	24	We can mark the center of each side of the triangle and connect the dots to make a new upside down triangle.
+down	110.248	0.22099999999998943	24	We can mark the center of each side of the triangle and connect the dots to make a new upside down triangle.
+triangle.	110.509	0.4399999999999977	24	We can mark the center of each side of the triangle and connect the dots to make a new upside down triangle.
+We	111.769	0.11999999999999034	25	We then remove this triangle and are left with three smaller black triangles instead of one.
+then	111.929	0.1799999999999926	25	We then remove this triangle and are left with three smaller black triangles instead of one.
+remove	112.17	0.3199999999999932	25	We then remove this triangle and are left with three smaller black triangles instead of one.
+this	112.53	0.14000000000000057	25	We then remove this triangle and are left with three smaller black triangles instead of one.
+triangle	112.73	0.45999999999999375	25	We then remove this triangle and are left with three smaller black triangles instead of one.
+and	113.37	0.09999999999999432	25	We then remove this triangle and are left with three smaller black triangles instead of one.
+are	113.51	0.0799999999999983	25	We then remove this triangle and are left with three smaller black triangles instead of one.
+left	113.63	0.20000000000000284	25	We then remove this triangle and are left with three smaller black triangles instead of one.
+with	113.87	0.12099999999999511	25	We then remove this triangle and are left with three smaller black triangles instead of one.
+three	114.031	0.19999999999998863	25	We then remove this triangle and are left with three smaller black triangles instead of one.
+smaller	114.311	0.37999999999999545	25	We then remove this triangle and are left with three smaller black triangles instead of one.
+black	114.791	0.21999999999999886	25	We then remove this triangle and are left with three smaller black triangles instead of one.
+triangles	115.051	0.4399999999999977	25	We then remove this triangle and are left with three smaller black triangles instead of one.
+instead	115.551	0.28000000000000114	25	We then remove this triangle and are left with three smaller black triangles instead of one.
+of	115.852	0.060000000000002274	25	We then remove this triangle and are left with three smaller black triangles instead of one.
+one.	116.072	0.11999999999999034	25	We then remove this triangle and are left with three smaller black triangles instead of one.
+We	117.15	0.11999999999999034	26	 We take the centers of each of the three new triangles and again connect the dots to make three new upside down triangles.
+take	117.29	0.19999999999998863	26	 We take the centers of each of the three new triangles and again connect the dots to make three new upside down triangles.
+the	117.51	0.0799999999999983	26	 We take the centers of each of the three new triangles and again connect the dots to make three new upside down triangles.
+centers	117.65	0.42099999999999227	26	 We take the centers of each of the three new triangles and again connect the dots to make three new upside down triangles.
+of	118.151	0.0799999999999983	26	 We take the centers of each of the three new triangles and again connect the dots to make three new upside down triangles.
+each	118.331	0.14000000000000057	26	 We take the centers of each of the three new triangles and again connect the dots to make three new upside down triangles.
+of	118.531	0.05999999999998806	26	 We take the centers of each of the three new triangles and again connect the dots to make three new upside down triangles.
+the	118.611	0.060000000000002274	26	 We take the centers of each of the three new triangles and again connect the dots to make three new upside down triangles.
+three	118.731	0.18000000000000682	26	 We take the centers of each of the three new triangles and again connect the dots to make three new upside down triangles.
+new	118.971	0.11999999999999034	26	 We take the centers of each of the three new triangles and again connect the dots to make three new upside down triangles.
+triangles	119.111	0.539999999999992	26	 We take the centers of each of the three new triangles and again connect the dots to make three new upside down triangles.
+and	119.892	0.0799999999999983	26	 We take the centers of each of the three new triangles and again connect the dots to make three new upside down triangles.
+again	120.032	0.2400000000000091	26	 We take the centers of each of the three new triangles and again connect the dots to make three new upside down triangles.
+connect	120.352	0.3199999999999932	26	 We take the centers of each of the three new triangles and again connect the dots to make three new upside down triangles.
+the	120.692	0.0800000000000125	26	 We take the centers of each of the three new triangles and again connect the dots to make three new upside down triangles.
+dots	120.812	0.29999999999999716	26	 We take the centers of each of the three new triangles and again connect the dots to make three new upside down triangles.
+to	121.212	0.0799999999999983	26	 We take the centers of each of the three new triangles and again connect the dots to make three new upside down triangles.
+make	121.332	0.14000000000000057	26	 We take the centers of each of the three new triangles and again connect the dots to make three new upside down triangles.
+three	121.512	0.22100000000000364	26	 We take the centers of each of the three new triangles and again connect the dots to make three new upside down triangles.
+new	121.833	0.1599999999999966	26	 We take the centers of each of the three new triangles and again connect the dots to make three new upside down triangles.
+upside	122.113	0.29999999999999716	26	 We take the centers of each of the three new triangles and again connect the dots to make three new upside down triangles.
+down	122.453	0.21999999999999886	26	 We take the centers of each of the three new triangles and again connect the dots to make three new upside down triangles.
+triangles.	122.713	0.5400000000000063	26	 We take the centers of each of the three new triangles and again connect the dots to make three new upside down triangles.
+Let's	123.934	0.18000000000000682	27	Let's remove the upside down triangle at the top.
+remove	124.154	0.28000000000000114	27	Let's remove the upside down triangle at the top.
+the	124.474	0.09999999999999432	27	Let's remove the upside down triangle at the top.
+upside	124.614	0.2599999999999909	27	Let's remove the upside down triangle at the top.
+down	124.894	0.1799999999999926	27	Let's remove the upside down triangle at the top.
+triangle	125.114	0.42099999999999227	27	Let's remove the upside down triangle at the top.
+at	125.675	0.0799999999999983	27	Let's remove the upside down triangle at the top.
+the	125.775	0.0799999999999983	27	Let's remove the upside down triangle at the top.
+top.	125.915	0.2599999999999909	27	Let's remove the upside down triangle at the top.
+Look,	126.715	0.20000000000000284	28	Look, we get three new triangles instead of the one at the top.
+we	127.236	0.11999999999999034	28	Look, we get three new triangles instead of the one at the top.
+get	127.376	0.14000000000000057	28	Look, we get three new triangles instead of the one at the top.
+three	127.556	0.20000000000000284	28	Look, we get three new triangles instead of the one at the top.
+new	127.816	0.09999999999999432	28	Look, we get three new triangles instead of the one at the top.
+triangles	127.956	0.3999999999999915	28	Look, we get three new triangles instead of the one at the top.
+instead	128.416	0.30000000000001137	28	Look, we get three new triangles instead of the one at the top.
+of	128.736	0.0800000000000125	28	Look, we get three new triangles instead of the one at the top.
+the	128.836	0.06099999999997863	28	Look, we get three new triangles instead of the one at the top.
+one	129.017	0.0800000000000125	28	Look, we get three new triangles instead of the one at the top.
+at	129.137	0.060000000000002274	28	Look, we get three new triangles instead of the one at the top.
+the	129.237	0.0800000000000125	28	Look, we get three new triangles instead of the one at the top.
+top.	129.357	0.2599999999999909	28	Look, we get three new triangles instead of the one at the top.
+We	130.477	0.09999999999999432	29	We can now remove the one at the bottom left and finally the one at the bottom right.
+can	130.597	0.1209999999999809	29	We can now remove the one at the bottom left and finally the one at the bottom right.
+now	130.758	0.13999999999998636	29	We can now remove the one at the bottom left and finally the one at the bottom right.
+remove	130.938	0.3200000000000216	29	We can now remove the one at the bottom left and finally the one at the bottom right.
+the	131.278	0.0800000000000125	29	We can now remove the one at the bottom left and finally the one at the bottom right.
+one	131.438	0.0800000000000125	29	We can now remove the one at the bottom left and finally the one at the bottom right.
+at	131.558	0.060000000000002274	29	We can now remove the one at the bottom left and finally the one at the bottom right.
+the	131.638	0.060000000000002274	29	We can now remove the one at the bottom left and finally the one at the bottom right.
+bottom	131.758	0.28000000000000114	29	We can now remove the one at the bottom left and finally the one at the bottom right.
+left	132.078	0.2599999999999909	29	We can now remove the one at the bottom left and finally the one at the bottom right.
+and	132.499	0.0800000000000125	29	We can now remove the one at the bottom left and finally the one at the bottom right.
+finally	132.659	0.37999999999999545	29	We can now remove the one at the bottom left and finally the one at the bottom right.
+the	133.099	0.0800000000000125	29	We can now remove the one at the bottom left and finally the one at the bottom right.
+one	133.259	0.060000000000002274	29	We can now remove the one at the bottom left and finally the one at the bottom right.
+at	133.359	0.060000000000002274	29	We can now remove the one at the bottom left and finally the one at the bottom right.
+the	133.439	0.060000000000002274	29	We can now remove the one at the bottom left and finally the one at the bottom right.
+bottom	133.539	0.2400000000000091	29	We can now remove the one at the bottom left and finally the one at the bottom right.
+right.	133.839	0.2400000000000091	29	We can now remove the one at the bottom left and finally the one at the bottom right.
+You'll	134.78	0.19999999999998863	30	You'll notice that each time we remove an upside down triangle, we get three new black triangles.
+notice	135.02	0.29999999999998295	30	You'll notice that each time we remove an upside down triangle, we get three new black triangles.
+that	135.36	0.13999999999998636	30	You'll notice that each time we remove an upside down triangle, we get three new black triangles.
+each	135.6	0.1599999999999966	30	You'll notice that each time we remove an upside down triangle, we get three new black triangles.
+time	135.82	0.18000000000000682	30	You'll notice that each time we remove an upside down triangle, we get three new black triangles.
+we	136.04	0.12100000000000932	30	You'll notice that each time we remove an upside down triangle, we get three new black triangles.
+remove	136.221	0.3400000000000034	30	You'll notice that each time we remove an upside down triangle, we get three new black triangles.
+an	136.601	0.060000000000002274	30	You'll notice that each time we remove an upside down triangle, we get three new black triangles.
+upside	136.741	0.29999999999998295	30	You'll notice that each time we remove an upside down triangle, we get three new black triangles.
+down	137.081	0.20000000000001705	30	You'll notice that each time we remove an upside down triangle, we get three new black triangles.
+triangle,	137.321	0.5	30	You'll notice that each time we remove an upside down triangle, we get three new black triangles.
+we	138.082	0.12000000000000455	30	You'll notice that each time we remove an upside down triangle, we get three new black triangles.
+get	138.242	0.14000000000001478	30	You'll notice that each time we remove an upside down triangle, we get three new black triangles.
+three	138.442	0.23999999999998067	30	You'll notice that each time we remove an upside down triangle, we get three new black triangles.
+new	138.782	0.13999999999998636	30	You'll notice that each time we remove an upside down triangle, we get three new black triangles.
+black	139.002	0.21999999999999886	30	You'll notice that each time we remove an upside down triangle, we get three new black triangles.
+triangles.	139.262	0.5209999999999866	30	You'll notice that each time we remove an upside down triangle, we get three new black triangles.
+So	140.463	0.09999999999999432	31	So now we have a total of nine even smaller black triangles.
+now	140.623	0.10000000000002274	31	So now we have a total of nine even smaller black triangles.
+we	140.783	0.0800000000000125	31	So now we have a total of nine even smaller black triangles.
+have	140.903	0.12000000000000455	31	So now we have a total of nine even smaller black triangles.
+a	141.063	0.020000000000010232	31	So now we have a total of nine even smaller black triangles.
+total	141.143	0.30000000000001137	31	So now we have a total of nine even smaller black triangles.
+of	141.564	0.0800000000000125	31	So now we have a total of nine even smaller black triangles.
+nine	141.784	0.2600000000000193	31	So now we have a total of nine even smaller black triangles.
+even	142.264	0.1799999999999784	31	So now we have a total of nine even smaller black triangles.
+smaller	142.524	0.37999999999999545	31	So now we have a total of nine even smaller black triangles.
+black	143.084	0.2400000000000091	31	So now we have a total of nine even smaller black triangles.
+triangles.	143.385	0.5600000000000023	31	So now we have a total of nine even smaller black triangles.
+Let's	145.196	0.1810000000000116	32	 Let's see the triangles that we will remove in the next step.
+see	145.417	0.12000000000000455	32	 Let's see the triangles that we will remove in the next step.
+the	145.577	0.060000000000002274	32	 Let's see the triangles that we will remove in the next step.
+triangles	145.697	0.42099999999999227	32	 Let's see the triangles that we will remove in the next step.
+that	146.158	0.12100000000000932	32	 Let's see the triangles that we will remove in the next step.
+we	146.339	0.060000000000002274	32	 Let's see the triangles that we will remove in the next step.
+will	146.439	0.12000000000000455	32	 Let's see the triangles that we will remove in the next step.
+remove	146.599	0.2610000000000241	32	 Let's see the triangles that we will remove in the next step.
+in	146.88	0.03999999999999204	32	 Let's see the triangles that we will remove in the next step.
+the	146.96	0.060000000000002274	32	 Let's see the triangles that we will remove in the next step.
+next	147.06	0.2009999999999934	32	 Let's see the triangles that we will remove in the next step.
+step.	147.281	0.2599999999999909	32	 Let's see the triangles that we will remove in the next step.
+Now	148.243	0.09999999999999432	33	Now we can again take the top part of the big triangle and remove the upside down triangles.
+we	148.383	0.08099999999998886	33	Now we can again take the top part of the big triangle and remove the upside down triangles.
+can	148.504	0.12000000000000455	33	Now we can again take the top part of the big triangle and remove the upside down triangles.
+again	148.664	0.24100000000001387	33	Now we can again take the top part of the big triangle and remove the upside down triangles.
+take	148.985	0.19999999999998863	33	Now we can again take the top part of the big triangle and remove the upside down triangles.
+the	149.326	0.0800000000000125	33	Now we can again take the top part of the big triangle and remove the upside down triangles.
+top	149.446	0.19999999999998863	33	Now we can again take the top part of the big triangle and remove the upside down triangles.
+part	149.706	0.1810000000000116	33	Now we can again take the top part of the big triangle and remove the upside down triangles.
+of	149.927	0.060000000000002274	33	Now we can again take the top part of the big triangle and remove the upside down triangles.
+the	150.007	0.07999999999998408	33	Now we can again take the top part of the big triangle and remove the upside down triangles.
+big	150.127	0.14099999999999113	33	Now we can again take the top part of the big triangle and remove the upside down triangles.
+triangle	150.308	0.4210000000000207	33	Now we can again take the top part of the big triangle and remove the upside down triangles.
+and	150.889	0.07999999999998408	33	Now we can again take the top part of the big triangle and remove the upside down triangles.
+remove	151.029	0.30100000000001614	33	Now we can again take the top part of the big triangle and remove the upside down triangles.
+the	151.37	0.07999999999998408	33	Now we can again take the top part of the big triangle and remove the upside down triangles.
+upside	151.511	0.28000000000000114	33	Now we can again take the top part of the big triangle and remove the upside down triangles.
+down	151.811	0.16100000000000136	33	Now we can again take the top part of the big triangle and remove the upside down triangles.
+triangles.	152.012	0.48099999999999454	33	Now we can again take the top part of the big triangle and remove the upside down triangles.
+We	153.214	0.10099999999999909	34	We can continue on to the bottom left and then the bottom right.
+can	153.335	0.12000000000000455	34	We can continue on to the bottom left and then the bottom right.
+continue	153.495	0.42099999999999227	34	We can continue on to the bottom left and then the bottom right.
+on	154.076	0.08100000000001728	34	We can continue on to the bottom left and then the bottom right.
+to	154.197	0.09999999999999432	34	We can continue on to the bottom left and then the bottom right.
+the	154.317	0.07999999999998408	34	We can continue on to the bottom left and then the bottom right.
+bottom	154.437	0.2809999999999775	34	We can continue on to the bottom left and then the bottom right.
+left	154.778	0.30100000000001614	34	We can continue on to the bottom left and then the bottom right.
+and	155.44	0.0800000000000125	34	We can continue on to the bottom left and then the bottom right.
+then	155.56	0.1599999999999966	34	We can continue on to the bottom left and then the bottom right.
+the	155.76	0.0800000000000125	34	We can continue on to the bottom left and then the bottom right.
+bottom	155.881	0.2400000000000091	34	We can continue on to the bottom left and then the bottom right.
+right.	156.181	0.24099999999998545	34	We can continue on to the bottom left and then the bottom right.
+We	157.043	0.09999999999999432	35	We already have 27 black triangles.
+already	157.184	0.3199999999999932	35	We already have 27 black triangles.
+have	157.584	0.4819999999999993	35	We already have 27 black triangles.
+27	158.246	0.19999999999998863	35	We already have 27 black triangles.
+black	158.486	0.24100000000001387	35	We already have 27 black triangles.
+triangles.	158.767	0.521000000000015	35	We already have 27 black triangles.
+If	160.07	0.0800000000000125	36	If we keep going, we can make more and more black triangles at each
+we	160.19	0.10099999999999909	36	If we keep going, we can make more and more black triangles at each
+keep	160.331	0.18000000000000682	36	If we keep going, we can make more and more black triangles at each
+going,	160.571	0.32099999999999795	36	If we keep going, we can make more and more black triangles at each
+we	160.932	0.10000000000002274	36	If we keep going, we can make more and more black triangles at each
+can	161.052	0.14100000000001955	36	If we keep going, we can make more and more black triangles at each
+make	161.253	0.160000000000025	36	If we keep going, we can make more and more black triangles at each
+more	161.473	0.16099999999997294	36	If we keep going, we can make more and more black triangles at each
+and	161.674	0.060000000000002274	36	If we keep going, we can make more and more black triangles at each
+more	161.774	0.13999999999998636	36	If we keep going, we can make more and more black triangles at each
+black	161.995	0.21999999999999886	36	If we keep going, we can make more and more black triangles at each
+triangles	162.255	0.46100000000001273	36	If we keep going, we can make more and more black triangles at each
+at	162.836	0.06099999999997863	36	If we keep going, we can make more and more black triangles at each
+each	162.937	0.09999999999999432	36	If we keep going, we can make more and more black triangles at each

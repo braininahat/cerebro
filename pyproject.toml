@@ -32,6 +32,12 @@ dependencies = [
     "seaborn>=0.13.2",
     "neuraloperator>=2.0.0",
     "torch-harmonics>=0.8.0",
+    "forge",
+    "fooof>=1.1.0",
+    "mne>=1.6",
+    "mne-bids>=0.15",
+    "nilearn>=0.10",
+    "pyvista>=0.42",
 ]
 
 [project.scripts]
@@ -43,5 +49,8 @@ cerebro-score = "cerebro.cli.score:score_cli"
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
+[tool.uv.sources]
+forge = { path = "/home/varun/repos/personal/forge", editable = true }
+
 [tool.hatch.build.targets.wheel]
-packages = ["cerebro"]
+packages = ["cerebro", "npf"]

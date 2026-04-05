@@ -1,0 +1,209 @@
+"""Train probes on TRIBE latents across many subjects, subject-level train/val split.
+
+Uses FunwithFractals (only movie with cached TRIBE predictions + latents). Aligns
+each available subject, splits at subject level (no time leakage), trains the
+best-performing probe from N=1 analysis (lkl_latent7) across subjects.
+"""
+
+from __future__ import annotations
+
+import argparse
+import time
+from pathlib import Path
+
+import numpy as np
+import torch
+import torch.utils.data as D
+
+try:
+    import lightning as L
+except ImportError:
+    import lightning.pytorch as L  # type: ignore
+
+from npf.data.hbn_movies import align_subject_movie
+from npf.forward_model.leadfield import build_leadfield
+from npf.training.probe_trainer import ProbeTrainer
+
+DATA_ROOT = Path("/mnt/hdd/datasets/eegdash_cache")
+TRIBE_CACHE = Path("/mnt/hdd/repos/personal/cerebro/cache/npf/tribe/FunwithFractals.npz")
+LATENT_CACHE = Path("/mnt/hdd/repos/personal/cerebro/cache/npf/tribe/FunwithFractals_with_latents.npz")
+LEADFIELD_CACHE = Path("/mnt/hdd/repos/personal/cerebro/cache/npf/leadfield.npz")
+MOVIE = "FunwithFractals"
+
+
+def resample_latent(latent: np.ndarray, T: int) -> np.ndarray:
+    src = np.linspace(0, 1, latent.shape[0])
+    dst = np.linspace(0, 1, T)
+    out = np.empty((T, latent.shape[1]), dtype=latent.dtype)
+    for d in range(latent.shape[1]):
+        out[:, d] = np.interp(dst, src, latent[:, d])
+    return out
+
+
+def find_subjects() -> list[tuple[str, Path, Path]]:
+    results = []
+    for ext in ("set", "bdf"):
+        for f in sorted(DATA_ROOT.glob(f"**/*task-{MOVIE}_eeg.{ext}")):
+            if "bdf-mini" in str(f):
+                continue
+            subj = f.parent.parent.name
+            events = f.parent / f"{subj}_task-{MOVIE}_events.tsv"
+            if events.exists():
+                results.append((subj, f, events))
+    return results
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--max-subjects", type=int, default=200)
+    parser.add_argument("--latent-layer", type=int, default=7)
+    parser.add_argument("--val-frac", type=float, default=0.2)
+    parser.add_argument("--max-epochs", type=int, default=100)
+    parser.add_argument("--batch-size", type=int, default=128)
+    parser.add_argument("--lr", type=float, default=3e-3)
+    parser.add_argument("--seed", type=int, default=42)
+    args = parser.parse_args()
+
+    L.seed_everything(args.seed)
+
+    # Leadfield
+    print("Loading leadfield...")
+    leadfield, _, _, _ = build_leadfield(
+        montage_name="GSN-HydroCel-129", n_channels=128, spacing="ico5",
+        cache_path=LEADFIELD_CACHE,
+    )
+
+    # Latents
+    print("Loading latents...")
+    ld = np.load(LATENT_CACHE, allow_pickle=True)
+    latent_raw = ld[f"latent_{args.latent_layer}"]  # (T_lat, 1152)
+
+    # Enumerate subjects
+    subjects = find_subjects()[:args.max_subjects]
+    print(f"Found {len(subjects)} subjects with {MOVIE}")
+
+    # Align each
+    t0 = time.time()
+    all_latent = []  # per-subject (T, 1152)
+    all_scalp = []   # per-subject (T, 128)
+    all_exp = []     # per-subject (T, 128)
+    subject_names = []
+
+    for i, (subj, eeg_path, events_path) in enumerate(subjects):
+        try:
+            pair = align_subject_movie(
+                subject=subj, movie=MOVIE,
+                bdf_path=eeg_path, events_tsv_path=events_path,
+                tribe_cache_path=TRIBE_CACHE, leadfield=leadfield,
+            )
+        except Exception as exc:
+            print(f"  [{i+1}/{len(subjects)}] {subj}: skip ({exc.__class__.__name__})")
+            continue
+
+        T = pair.times_sec.shape[0]
+        if T < 50:
+            continue
+        lat = resample_latent(latent_raw, T).astype(np.float32)
+        scalp = pair.tribe_scalp[:, :128].astype(np.float32)
+        exp = pair.eeg_exponents[:, :128].astype(np.float32)
+        all_latent.append(lat)
+        all_scalp.append(scalp)
+        all_exp.append(exp)
+        subject_names.append(subj)
+        if (i + 1) % 20 == 0:
+            dt = time.time() - t0
+            print(f"  [{i+1}/{len(subjects)}] aligned in {dt:.1f}s, kept={len(subject_names)}")
+
+    print(f"\nAligned {len(subject_names)} subjects in {time.time() - t0:.1f}s")
+    if len(subject_names) < 5:
+        print("Too few subjects. Aborting.")
+        return
+
+    # Subject-level train/val split
+    rng = np.random.default_rng(args.seed)
+    idx = np.arange(len(subject_names))
+    rng.shuffle(idx)
+    n_val = max(1, int(len(idx) * args.val_frac))
+    val_idx = set(idx[:n_val].tolist())
+    train_idx = set(idx[n_val:].tolist())
+
+    def assemble(indices: set[int], feats: list[np.ndarray]) -> np.ndarray:
+        return np.concatenate([feats[i] for i in indices], axis=0)
+
+    # Train and evaluate each feature
+    experiments = [
+        # (name, feats_list, probe_type, kwargs)
+        ("linear_scalp",     all_scalp,  "linear", {}),
+        ("lkl_scalp",        all_scalp,  "lkl",
+         {"proj_dim": 32, "kan_hidden_dim": 16, "kan_grid_size": 8}),
+        ("linear_latent",    all_latent, "linear", {}),
+        ("lkl_latent",       all_latent, "lkl",
+         {"proj_dim": 64, "kan_hidden_dim": 32, "kan_grid_size": 8}),
+    ]
+
+    print(f"\nTrain: {len(train_idx)} subjects, Val: {len(val_idx)} subjects")
+    results = []
+    for name, feats, ptype, kwargs in experiments:
+        x_train = assemble(train_idx, feats)
+        y_train = assemble(train_idx, all_exp)
+        x_val = assemble(val_idx, feats)
+        y_val = assemble(val_idx, all_exp)
+
+        # z-score using train stats
+        x_mean, x_std = x_train.mean(0), x_train.std(0) + 1e-8
+        y_mean, y_std = y_train.mean(0), y_train.std(0) + 1e-8
+        x_train_z = (x_train - x_mean) / x_std
+        y_train_z = (y_train - y_mean) / y_std
+        x_val_z = (x_val - x_mean) / x_std
+        y_val_z = (y_val - y_mean) / y_std
+
+        train_ds = D.TensorDataset(torch.from_numpy(x_train_z), torch.from_numpy(y_train_z))
+        val_ds = D.TensorDataset(torch.from_numpy(x_val_z), torch.from_numpy(y_val_z))
+        train_loader = D.DataLoader(train_ds, batch_size=args.batch_size, shuffle=True)
+        val_loader = D.DataLoader(val_ds, batch_size=args.batch_size)
+
+        model = ProbeTrainer(
+            input_dim=x_train.shape[1], output_dim=y_train.shape[1],
+            probe_type=ptype, lr=args.lr, weight_decay=1e-2,
+            **kwargs,
+        )
+
+        trainer = L.Trainer(
+            max_epochs=args.max_epochs, accelerator="auto", devices=1,
+            enable_progress_bar=False, logger=False, enable_checkpointing=False,
+            log_every_n_steps=50,
+        )
+        trainer.fit(model, train_loader, val_loader)
+
+        # Eval
+        model.eval()
+        with torch.no_grad():
+            all_y, all_yhat = [], []
+            for xb, yb in val_loader:
+                yh = model.probe(xb)
+                all_y.append(yb.numpy())
+                all_yhat.append(yh.numpy())
+            y = np.concatenate(all_y, 0)
+            yh = np.concatenate(all_yhat, 0)
+
+        mse = float(((y - yh) ** 2).mean())
+        yc = y - y.mean(0); yhc = yh - yh.mean(0)
+        r_per_channel = (yc * yhc).sum(0) / (yc.std(0) * yhc.std(0) * y.shape[0] + 1e-8)
+        n_params = sum(p.numel() for p in model.probe.parameters())
+        print(f"  {name:<20} params={n_params:>8} mse={mse:.3f} r={np.nanmean(r_per_channel):+.3f} |r|={np.nanmean(np.abs(r_per_channel)):.3f}")
+        results.append({
+            "name": name, "n_params": n_params, "val_mse": mse,
+            "mean_r": float(np.nanmean(r_per_channel)),
+            "mean_abs_r": float(np.nanmean(np.abs(r_per_channel))),
+        })
+
+    print("\n" + "=" * 75)
+    print(f"N={len(subject_names)} subjects (train={len(train_idx)}, val={len(val_idx)}) | layer={args.latent_layer}")
+    print(f"{'probe':<20} {'params':>8} {'val_mse':>10} {'mean_r':>8} {'mean|r|':>10}")
+    print("-" * 75)
+    for r in sorted(results, key=lambda x: x["mean_abs_r"], reverse=True):
+        print(f"{r['name']:<20} {r['n_params']:>8} {r['val_mse']:>10.3f} {r['mean_r']:>+8.3f} {r['mean_abs_r']:>10.3f}")
+
+
+if __name__ == "__main__":
+    main()

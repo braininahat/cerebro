@@ -1,0 +1,55 @@
+text	start	duration	sequence_id	sentence
+Why	16.308	0.10000000000000142	0	 Why don't you stop playing and open the present I got for you?
+don't	16.448	0.22100000000000009	0	 Why don't you stop playing and open the present I got for you?
+you	16.689	0.14000000000000057	0	 Why don't you stop playing and open the present I got for you?
+stop	16.849	0.21999999999999886	0	 Why don't you stop playing and open the present I got for you?
+playing	17.089	0.3200000000000003	0	 Why don't you stop playing and open the present I got for you?
+and	17.469	0.2799999999999976	0	 Why don't you stop playing and open the present I got for you?
+open	17.81	0.120000000000001	0	 Why don't you stop playing and open the present I got for you?
+the	17.97	0.22000000000000242	0	 Why don't you stop playing and open the present I got for you?
+present	18.21	0.4800000000000004	0	 Why don't you stop playing and open the present I got for you?
+I	18.75	0.0799999999999983	0	 Why don't you stop playing and open the present I got for you?
+got	18.85	0.14099999999999824	0	 Why don't you stop playing and open the present I got for you?
+for	19.031	0.120000000000001	0	 Why don't you stop playing and open the present I got for you?
+you?	19.271	0.21999999999999886	0	 Why don't you stop playing and open the present I got for you?
+Hello?	44.143	0.519999999999996	1	 Hello?
+Oh,	45.244	0.11999999999999744	2	Oh, yes, sir.
+yes,	46.204	0.24099999999999966	2	Oh, yes, sir.
+sir.	46.545	0.3200000000000003	2	Oh, yes, sir.
+I	46.985	0.060000000000002274	3	I don't know why you didn't get the papers.
+don't	47.085	0.17999999999999972	3	I don't know why you didn't get the papers.
+know	47.285	0.12000000000000455	3	I don't know why you didn't get the papers.
+why	47.466	0.1599999999999966	3	I don't know why you didn't get the papers.
+you	47.686	0.0799999999999983	3	I don't know why you didn't get the papers.
+didn't	47.806	0.17999999999999972	3	I don't know why you didn't get the papers.
+get	48.006	0.11999999999999744	3	I don't know why you didn't get the papers.
+the	48.166	0.10000000000000142	3	I don't know why you didn't get the papers.
+papers.	48.306	0.4610000000000056	3	I don't know why you didn't get the papers.
+I	49.767	0.32099999999999795	4	I put them on your desk before I left.
+put	50.108	0.12000000000000455	4	I put them on your desk before I left.
+them	50.248	0.30000000000000426	4	I put them on your desk before I left.
+on	52.39	0.35999999999999943	4	I put them on your desk before I left.
+your	55.873	0.46000000000000085	4	I put them on your desk before I left.
+desk	56.353	0.1599999999999966	4	I put them on your desk before I left.
+before	56.673	1.061	4	I put them on your desk before I left.
+I	57.754	0.020000000000003126	4	I put them on your desk before I left.
+left.	59.035	0.2810000000000059	4	I put them on your desk before I left.
+Okay.	59.476	1.9010000000000034	5	Okay.
+Whoa!	61.517	0.24099999999999966	6	Whoa!
+Cool!	62.018	4.143000000000001	7	Cool!
+She's	68.063	0.1799999999999926	8	She's gotta be kidding me.
+gotta	68.363	0.21999999999999886	8	She's gotta be kidding me.
+be	68.623	0.060000000000002274	8	She's gotta be kidding me.
+kidding	68.763	0.3810000000000002	8	She's gotta be kidding me.
+me.	69.164	0.12000000000000455	8	She's gotta be kidding me.
+Get	77.82	0.18000000000000682	9	 Get lost!
+lost!	78.04	0.37999999999999545	9	 Get lost!
+Hmm?	78.44	0.08100000000000307	10	Hmm?
+Mom!	174.901	0.3199999999999932	11	 Mom!
+We'll	175.261	0.2599999999999909	12	We'll be outside!
+be	175.681	0.09999999999999432	12	We'll be outside!
+outside!	176.001	0.2009999999999934	12	We'll be outside!
+Sunlight	191.199	1.2009999999999934	13	 Sunlight illuminates the dark
+illuminates	192.44	0.7410000000000139	13	 Sunlight illuminates the dark
+the	193.241	0.05999999999997385	13	 Sunlight illuminates the dark
+dark	193.341	0.1799999999999784	13	 Sunlight illuminates the dark

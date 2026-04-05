@@ -10,7 +10,7 @@ This module provides loss functions for different training strategies:
 import torch
 import torch.nn.functional as F
 
-from .contrastive import (
+from forge.ssl import (
     ContrastiveProjectionHead,
     InfoNCE,
     MovieISCLoss,
