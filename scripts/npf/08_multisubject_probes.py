@@ -235,11 +235,16 @@ def main() -> None:
         yc = y - y.mean(0); yhc = yh - yh.mean(0)
         r_per_channel = (yc * yhc).sum(0) / (yc.std(0) * yhc.std(0) * y.shape[0] + 1e-8)
         n_params = sum(p.numel() for p in model.probe.parameters())
-        print(f"  {name:<20} params={n_params:>8} mse={mse:.3f} r={np.nanmean(r_per_channel):+.3f} |r|={np.nanmean(np.abs(r_per_channel)):.3f}")
+        # Posterior channels (visual cortex) indices (from montage Y-axis sort)
+        posterior_idx = [74, 81, 73, 82, 69, 80, 70, 75, 87, 72, 68, 88, 71, 65, 83, 89, 64, 93, 67, 66]
+        posterior_idx = [i for i in posterior_idx if i < r_per_channel.shape[0]]
+        post_abs_r = float(np.nanmean(np.abs(r_per_channel[posterior_idx])))
+        print(f"  {name:<20} params={n_params:>8} mse={mse:.3f} r={np.nanmean(r_per_channel):+.3f} |r|={np.nanmean(np.abs(r_per_channel)):.3f} post|r|={post_abs_r:.3f}")
         results.append({
             "name": name, "n_params": n_params, "val_mse": mse,
             "mean_r": float(np.nanmean(r_per_channel)),
             "mean_abs_r": float(np.nanmean(np.abs(r_per_channel))),
+            "posterior_abs_r": post_abs_r,
         })
 
     print("\n" + "=" * 75)
