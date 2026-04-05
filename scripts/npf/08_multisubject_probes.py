@@ -185,6 +185,11 @@ def main() -> None:
         np.concatenate([p, s, l], axis=1)
         for p, s, l in zip(all_prev_exp, all_scalp, all_latent)
     ]
+    # History-augmented: include prev_scalp and prev_latent too (full temporal context)
+    all_joint_history = [
+        np.concatenate([p, s, _shift(s, 1), l, _shift(l, 1)], axis=1)
+        for p, s, l in zip(all_prev_exp, all_scalp, all_latent)
+    ]
     all_ar_scalp = [
         np.concatenate([p, s], axis=1)
         for p, s in zip(all_prev_exp, all_scalp)
@@ -215,6 +220,7 @@ def main() -> None:
         ("linear_joint",     all_joint,   "linear", {}),
         ("linear_ar_scalp",  all_ar_scalp, "linear", {}),
         ("linear_ar_latent", all_ar_latent, "linear", {}),
+        ("linear_joint_hist", all_joint_history, "linear", {}),
     ]
 
     # Replace targets with AR(1) residuals (what's left after temporal persistence)
