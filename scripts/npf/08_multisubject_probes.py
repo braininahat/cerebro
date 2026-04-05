@@ -12,6 +12,7 @@ import time
 from pathlib import Path
 
 import numpy as np
+import pandas as pd
 import torch
 import torch.utils.data as D
 
@@ -53,6 +54,22 @@ def find_subjects() -> list[tuple[str, Path, Path]]:
     return results
 
 
+def load_subject_ages() -> dict[str, float]:
+    """Load age for every subject from all release participants.tsv files."""
+    ages: dict[str, float] = {}
+    for tsv in DATA_ROOT.glob("ds*/participants.tsv"):
+        try:
+            df = pd.read_csv(tsv, sep="\t")
+            for _, row in df.iterrows():
+                subj = row.get("participant_id", "")
+                age = row.get("age", np.nan)
+                if subj and not np.isnan(age):
+                    ages[subj] = float(age)
+        except Exception:
+            continue
+    return ages
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--max-subjects", type=int, default=600)
@@ -62,6 +79,8 @@ def main() -> None:
     parser.add_argument("--batch-size", type=int, default=128)
     parser.add_argument("--lr", type=float, default=3e-3)
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--min-age", type=float, default=0.0, help="0 = no filter")
+    parser.add_argument("--max-age", type=float, default=0.0, help="0 = no filter")
     parser.add_argument("--output-metric", choices=["mean_abs_r", "mean_r"], default=None,
                         help="If set, print ONLY the best probe's metric (for autoresearch verify).")
     args = parser.parse_args()
@@ -83,6 +102,9 @@ def main() -> None:
     # Enumerate subjects
     subjects = find_subjects()[:args.max_subjects]
     print(f"Found {len(subjects)} subjects with {MOVIE}")
+    # Load ages for filtering
+    ages_dict = load_subject_ages()
+    print(f"Loaded ages for {len(ages_dict)} subjects")
 
     # Align each
     t0 = time.time()
@@ -104,6 +126,12 @@ def main() -> None:
 
         T = pair.times_sec.shape[0]
         if T < 50:
+            continue
+        # Age filter (if set): skip subjects outside [min_age, max_age]
+        subj_age = ages_dict.get(subj, np.nan)
+        if args.min_age > 0 and (np.isnan(subj_age) or subj_age < args.min_age):
+            continue
+        if args.max_age > 0 and (np.isnan(subj_age) or subj_age > args.max_age):
             continue
         lat = resample_latent(latent_raw, T).astype(np.float32)
         scalp = pair.tribe_scalp[:, :128].astype(np.float32)
