@@ -139,6 +139,9 @@ def main() -> None:
         lat = resample_latent(latent_raw, T).astype(np.float32)
         scalp = pair.tribe_scalp[:, :128].astype(np.float32)
         exp = pair.eeg_exponents[:, :128].astype(np.float32)
+        # Skip subjects with insufficient channels
+        if exp.shape[1] != 128 or scalp.shape[1] != 128:
+            continue
         # Per-subject z-score of BOTH features and targets
         def _zs(x):
             return (x - x.mean(0, keepdims=True)) / (x.std(0, keepdims=True) + 1e-8)
