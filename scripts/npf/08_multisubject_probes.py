@@ -240,10 +240,11 @@ def main() -> None:
     all_exp_residual = all_residuals
 
     # Compute group-averaged exponent over training subjects, match to each subject's T
-    # Truncate to shortest T across subjects, average across train, then use for all
+    # Truncate to shortest T AND smallest channel count
     min_T = min(e.shape[0] for e in all_exp)
-    train_exp_stack = np.stack([all_exp[i][:min_T] for i in train_idx])  # (n_train, min_T, C)
-    group_mean_exp = train_exp_stack.mean(axis=0)  # (min_T, C)
+    min_C = min(e.shape[1] for e in all_exp)
+    train_exp_stack = np.stack([all_exp[i][:min_T, :min_C] for i in train_idx])
+    group_mean_exp = train_exp_stack.mean(axis=0)  # (min_T, min_C)
 
     # Build ISC-augmented joint features (pad to each subject's T with last group value)
     def _pad_group(T):
@@ -251,8 +252,16 @@ def main() -> None:
             return group_mean_exp[:T]
         return np.concatenate([group_mean_exp, np.tile(group_mean_exp[-1:], (T - min_T, 1))], axis=0)
 
+    # Pad also to match each subject's C (pad with zeros if subject has more channels)
+    def _match_c(arr, C):
+        if arr.shape[1] == C:
+            return arr
+        if arr.shape[1] < C:
+            return np.concatenate([arr, np.zeros((arr.shape[0], C - arr.shape[1]), dtype=arr.dtype)], axis=1)
+        return arr[:, :C]
+
     all_joint_isc = [
-        np.concatenate([p, s, l, _pad_group(p.shape[0])], axis=1)
+        np.concatenate([p, s, l, _match_c(_pad_group(p.shape[0]), s.shape[1])], axis=1)
         for p, s, l in zip(all_prev_exp, all_scalp, all_latent)
     ]
 
