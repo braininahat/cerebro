@@ -114,6 +114,7 @@ def main() -> None:
     all_latent = []  # per-subject (T, 1152)
     all_scalp = []   # per-subject (T, 128)
     all_exp = []     # per-subject (T, 128)
+    all_sources_list = []  # per-subject (T, 20484)
     subject_names = []
 
     for i, (subj, eeg_path, events_path) in enumerate(subjects):
@@ -142,6 +143,9 @@ def main() -> None:
         # Skip subjects with insufficient channels
         if exp.shape[1] != 128 or scalp.shape[1] != 128:
             continue
+        # Raw TRIBE sources (20484 fsaverage5 vertices)
+        sources = pair.tribe_sources.astype(np.float32)
+        all_sources_list.append(sources)
         # Per-subject z-score of BOTH features and targets
         def _zs(x):
             return (x - x.mean(0, keepdims=True)) / (x.std(0, keepdims=True) + 1e-8)
@@ -237,6 +241,8 @@ def main() -> None:
         ("linear_ar_scalp",  all_ar_scalp, "linear", {}),
         ("linear_ar_latent", all_ar_latent, "linear", {}),
         ("linear_joint_hist", all_joint_history, "linear", {}),
+        ("lkl_sources",       all_sources_list, "lkl",
+         {"proj_dim": 32, "kan_hidden_dim": 16, "kan_grid_size": 8}),
     ]
 
     # Replace targets with AR(1) residuals (what's left after temporal persistence)
