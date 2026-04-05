@@ -175,6 +175,11 @@ def main() -> None:
     ]
     # AR(1) residuals: exp[t] - exp[t-1]. If TRIBE predicts residuals, it has real info.
     all_residuals = [e - p for e, p in zip(all_exp, all_prev_exp)]
+    # Joint features: prev_exp + scalp + latent (prediction informed by all)
+    all_joint = [
+        np.concatenate([p, s, l], axis=1)
+        for p, s, l in zip(all_prev_exp, all_scalp, all_latent)
+    ]
 
     # Train and evaluate each feature
     experiments = [
@@ -191,6 +196,10 @@ def main() -> None:
          {"proj_dim": 64, "kan_hidden_dim": 32, "kan_grid_size": 8}),
         # Sanity: can prior exponent predict current exponent? (AR(1) baseline)
         ("linear_prev_exp",  all_prev_exp, "linear", {}),
+        # Joint: AR + TRIBE features together
+        ("lkl_joint",        all_joint,   "lkl",
+         {"proj_dim": 96, "kan_hidden_dim": 48, "kan_grid_size": 8}),
+        ("linear_joint",     all_joint,   "linear", {}),
     ]
 
     # Replace targets with AR(1) residuals (what's left after temporal persistence)
