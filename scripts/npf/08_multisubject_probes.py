@@ -180,6 +180,8 @@ def main() -> None:
          {"hidden_dim": 32, "n_layers": 2, "kan_grid_size": 8}),
         ("lkl_latent",       all_latent, "lkl",
          {"proj_dim": 64, "kan_hidden_dim": 32, "kan_grid_size": 8}),
+        # Sanity: can prior exponent predict current exponent? (AR(1) baseline)
+        ("linear_prev_exp",  all_prev_exp, "linear", {}),
     ]
 
     print(f"\nTrain: {len(train_idx)} subjects, Val: {len(val_idx)} subjects")
