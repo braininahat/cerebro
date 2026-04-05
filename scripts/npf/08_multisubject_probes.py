@@ -139,9 +139,6 @@ def main() -> None:
         return np.concatenate([feats[i] for i in indices], axis=0)
 
     # Train and evaluate each feature
-    # Concatenate scalp + latent features for hybrid probe
-    all_combined = [np.concatenate([s, l], axis=1) for s, l in zip(all_scalp, all_latent)]
-
     experiments = [
         # (name, feats_list, probe_type, kwargs)
         ("linear_scalp",     all_scalp,  "linear", {}),
@@ -149,8 +146,6 @@ def main() -> None:
          {"proj_dim": 32, "kan_hidden_dim": 16, "kan_grid_size": 8}),
         ("linear_latent",    all_latent, "linear", {}),
         ("lkl_latent",       all_latent, "lkl",
-         {"proj_dim": 64, "kan_hidden_dim": 32, "kan_grid_size": 8}),
-        ("lkl_combined",     all_combined, "lkl",
          {"proj_dim": 64, "kan_hidden_dim": 32, "kan_grid_size": 8}),
     ]
 
