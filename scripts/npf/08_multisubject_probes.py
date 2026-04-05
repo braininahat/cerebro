@@ -75,10 +75,13 @@ def main() -> None:
         cache_path=LEADFIELD_CACHE,
     )
 
-    # Latents
+    # Latents — concatenate all layers [3, 7, 11, 15] for multi-scale features
     print("Loading latents...")
     ld = np.load(LATENT_CACHE, allow_pickle=True)
-    latent_raw = ld[f"latent_{args.latent_layer}"]  # (T_lat, 1152)
+    layer_indices = [3, 7, 11, 15]
+    latent_parts = [ld[f"latent_{i}"] for i in layer_indices]
+    latent_raw = np.concatenate(latent_parts, axis=-1)  # (T_lat, 1152*4)
+    print(f"  concatenated latents: {latent_raw.shape} (layers {layer_indices})")
 
     # Enumerate subjects
     subjects = find_subjects()[:args.max_subjects]
