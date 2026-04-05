@@ -97,10 +97,10 @@ def main() -> None:
         cache_path=LEADFIELD_CACHE,
     )
 
-    # Latents — fuse all 4 layers for more info
-    print("Loading latents (all 4 layers)...")
+    # Latents
+    print("Loading latents...")
     ld = np.load(LATENT_CACHE, allow_pickle=True)
-    latent_raw = np.concatenate([ld[f"latent_{i}"] for i in [3, 7, 11, 15]], axis=1)
+    latent_raw = ld[f"latent_{args.latent_layer}"]  # (T_lat, 1152)
 
     # Enumerate subjects
     subjects = find_subjects()[:args.max_subjects]
