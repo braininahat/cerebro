@@ -72,7 +72,7 @@ def load_subject_ages() -> dict[str, float]:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--max-subjects", type=int, default=600)
+    parser.add_argument("--max-subjects", type=int, default=1500)
     parser.add_argument("--latent-layer", type=int, default=7)
     parser.add_argument("--val-frac", type=float, default=0.2)
     parser.add_argument("--max-epochs", type=int, default=100)
