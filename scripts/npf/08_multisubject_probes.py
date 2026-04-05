@@ -142,9 +142,13 @@ def main() -> None:
     experiments = [
         # (name, feats_list, probe_type, kwargs)
         ("linear_scalp",     all_scalp,  "linear", {}),
+        ("kan_scalp",        all_scalp,  "kan",
+         {"hidden_dim": 32, "n_layers": 2, "kan_grid_size": 8}),
         ("lkl_scalp",        all_scalp,  "lkl",
          {"proj_dim": 32, "kan_hidden_dim": 16, "kan_grid_size": 8}),
         ("linear_latent",    all_latent, "linear", {}),
+        ("kan_latent",       all_latent, "kan",
+         {"hidden_dim": 32, "n_layers": 2, "kan_grid_size": 8}),
         ("lkl_latent",       all_latent, "lkl",
          {"proj_dim": 64, "kan_hidden_dim": 32, "kan_grid_size": 8}),
     ]
