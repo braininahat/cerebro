@@ -108,8 +108,12 @@ def main() -> None:
         lat = resample_latent(latent_raw, T).astype(np.float32)
         scalp = pair.tribe_scalp[:, :128].astype(np.float32)
         exp = pair.eeg_exponents[:, :128].astype(np.float32)
-        # Per-subject z-score of target (removes subject-specific offset & scale)
-        exp = (exp - exp.mean(0, keepdims=True)) / (exp.std(0, keepdims=True) + 1e-8)
+        # Per-subject z-score of BOTH features and targets
+        def _zs(x):
+            return (x - x.mean(0, keepdims=True)) / (x.std(0, keepdims=True) + 1e-8)
+        exp = _zs(exp)
+        scalp = _zs(scalp)
+        lat = _zs(lat)
         all_latent.append(lat)
         all_scalp.append(scalp)
         all_exp.append(exp)
