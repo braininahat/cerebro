@@ -167,6 +167,11 @@ def main() -> None:
     def assemble(indices: set[int], feats: list[np.ndarray]) -> np.ndarray:
         return np.concatenate([feats[i] for i in indices], axis=0)
 
+    # EEG-only baseline: use PREVIOUS exponent as input (does exponent auto-predict?)
+    all_prev_exp = [
+        np.concatenate([e[:1], e[:-1]], axis=0) for e in all_exp
+    ]
+
     # Train and evaluate each feature
     experiments = [
         # (name, feats_list, probe_type, kwargs)
