@@ -173,12 +173,13 @@ def main() -> None:
     def _shift(e, k):
         return np.concatenate([np.repeat(e[:1], k, axis=0), e[:-k]], axis=0) if k > 0 else e
 
+    all_prev_exp_ar1 = [_shift(e, 1) for e in all_exp]  # (T, 128) for residuals
     all_prev_exp = [
         np.concatenate([_shift(e, 1), _shift(e, 2), _shift(e, 3)], axis=1)
         for e in all_exp
     ]
     # AR(1) residuals: exp[t] - exp[t-1]. If TRIBE predicts residuals, it has real info.
-    all_residuals = [e - p for e, p in zip(all_exp, all_prev_exp)]
+    all_residuals = [e - p for e, p in zip(all_exp, all_prev_exp_ar1)]
     # Joint features: prev_exp + scalp + latent (prediction informed by all)
     all_joint = [
         np.concatenate([p, s, l], axis=1)
