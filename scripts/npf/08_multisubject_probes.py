@@ -108,11 +108,7 @@ def main() -> None:
         lat = resample_latent(latent_raw, T).astype(np.float32)
         scalp = pair.tribe_scalp[:, :128].astype(np.float32)
         exp = pair.eeg_exponents[:, :128].astype(np.float32)
-        # Take temporal differences (delta) to focus on dynamics not absolutes
-        exp = np.diff(exp, axis=0, prepend=exp[:1])
-        scalp = np.diff(scalp, axis=0, prepend=scalp[:1])
-        lat = np.diff(lat, axis=0, prepend=lat[:1])
-        # Per-subject z-score after differencing
+        # Per-subject z-score of BOTH features and targets
         def _zs(x):
             return (x - x.mean(0, keepdims=True)) / (x.std(0, keepdims=True) + 1e-8)
         exp = _zs(exp)
