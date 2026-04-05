@@ -243,8 +243,19 @@ def main() -> None:
         ("linear_joint_hist", all_joint_history, "linear", {}),
         ("lkl_sources",       all_sources_list, "lkl",
          {"proj_dim": 32, "kan_hidden_dim": 16, "kan_grid_size": 8}),
+        # Joint with raw sources (instead of/alongside leadfield scalp)
     ]
-
+    # We need to recompute joint features with sources, requires matching T etc.
+    # Add as experiments after the main list assembly:
+    all_ar_sources = [
+        np.concatenate([p, src], axis=1)
+        for p, src in zip(all_prev_exp, all_sources_list)
+    ]
+    experiments.extend([
+        ("linear_ar_sources",    all_ar_sources,    "linear", {}),
+        ("lkl_ar_sources",       all_ar_sources,    "lkl",
+         {"proj_dim": 96, "kan_hidden_dim": 48, "kan_grid_size": 8}),
+    ])
     # Replace targets with AR(1) residuals (what's left after temporal persistence)
     all_exp_residual = all_residuals
 
