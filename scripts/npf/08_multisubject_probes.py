@@ -169,9 +169,13 @@ def main() -> None:
     def assemble(indices: set[int], feats: list[np.ndarray]) -> np.ndarray:
         return np.concatenate([feats[i] for i in indices], axis=0)
 
-    # EEG-only baseline: use PREVIOUS exponent as input (does exponent auto-predict?)
+    # AR(3) features: concat exp[t-1], exp[t-2], exp[t-3]
+    def _shift(e, k):
+        return np.concatenate([np.repeat(e[:1], k, axis=0), e[:-k]], axis=0) if k > 0 else e
+
     all_prev_exp = [
-        np.concatenate([e[:1], e[:-1]], axis=0) for e in all_exp
+        np.concatenate([_shift(e, 1), _shift(e, 2), _shift(e, 3)], axis=1)
+        for e in all_exp
     ]
     # AR(1) residuals: exp[t] - exp[t-1]. If TRIBE predicts residuals, it has real info.
     all_residuals = [e - p for e, p in zip(all_exp, all_prev_exp)]
