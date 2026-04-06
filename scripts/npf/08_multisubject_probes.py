@@ -73,7 +73,7 @@ def load_subject_ages() -> dict[str, float]:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--max-subjects", type=int, default=1500)
-    parser.add_argument("--latent-layer", type=int, default=7)
+    parser.add_argument("--latent-layer", type=int, default=6)
     parser.add_argument("--val-frac", type=float, default=0.2)
     parser.add_argument("--max-epochs", type=int, default=100)
     parser.add_argument("--batch-size", type=int, default=128)
@@ -241,21 +241,10 @@ def main() -> None:
         ("linear_ar_scalp",  all_ar_scalp, "linear", {}),
         ("linear_ar_latent", all_ar_latent, "linear", {}),
         ("linear_joint_hist", all_joint_history, "linear", {}),
-        ("lkl_sources",       all_sources_list, "lkl",
-         {"proj_dim": 32, "kan_hidden_dim": 16, "kan_grid_size": 8}),
-        # Joint with raw sources (instead of/alongside leadfield scalp)
+        # Source-dim experiments removed: OOM at N=1500 (20484-D features)
+        # lkl_sources, linear_ar_sources, lkl_ar_sources all confirmed
+        # ceiling ~0.349 at iter 31 — no gain over scalp-projected features
     ]
-    # We need to recompute joint features with sources, requires matching T etc.
-    # Add as experiments after the main list assembly:
-    all_ar_sources = [
-        np.concatenate([p, src], axis=1)
-        for p, src in zip(all_prev_exp, all_sources_list)
-    ]
-    experiments.extend([
-        ("linear_ar_sources",    all_ar_sources,    "linear", {}),
-        ("lkl_ar_sources",       all_ar_sources,    "lkl",
-         {"proj_dim": 96, "kan_hidden_dim": 48, "kan_grid_size": 8}),
-    ])
     # Replace targets with AR(1) residuals (what's left after temporal persistence)
     all_exp_residual = all_residuals
 
