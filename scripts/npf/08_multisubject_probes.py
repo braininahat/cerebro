@@ -185,10 +185,6 @@ def main() -> None:
     def _shift(e, k):
         return np.concatenate([np.repeat(e[:1], k, axis=0), e[:-k]], axis=0) if k > 0 else e
 
-    def _shift_fwd(e, k):
-        """Forward shift: e[t+k]. Pad end with last value."""
-        return np.concatenate([e[k:], np.repeat(e[-1:], k, axis=0)], axis=0)
-
     all_prev_exp_ar1 = [_shift(e, 1) for e in all_exp]  # (T, 128) for residuals
     all_prev_exp = [
         np.concatenate([_shift(e, 1), _shift(e, 2), _shift(e, 3)], axis=1)
@@ -206,16 +202,6 @@ def main() -> None:
         np.concatenate([p, s, _shift(s, 1), l, _shift(l, 1)], axis=1)
         for p, s, l in zip(all_prev_exp, all_scalp, all_latent)
     ]
-    # Temporal-context latent: concat latent[t-1], latent[t], latent[t+1]
-    all_latent_ctx3 = [
-        np.concatenate([_shift(l, 1), l, _shift_fwd(l, 1)], axis=1)
-        for l in all_latent
-    ]
-    all_joint_ctx3 = [
-        np.concatenate([p, s, lc], axis=1)
-        for p, s, lc in zip(all_prev_exp, all_scalp, all_latent_ctx3)
-    ]
-
     # ISC feature: group-averaged exponent (leverage shared stimulus)
     # Must compute WITHIN the training split later; store all exponents for later LOO avg
     all_ar_scalp = [
@@ -260,7 +246,6 @@ def main() -> None:
         ("linear_ar_scalp",  all_ar_scalp, "linear", {}),
         ("linear_ar_latent", all_ar_latent, "linear", {}),
         ("linear_joint_hist", all_joint_history, "linear", {}),
-        ("linear_joint_ctx3", all_joint_ctx3, "linear", {}),
         # Source-dim experiments removed: OOM at N=1500 (20484-D features)
         # lkl_sources, linear_ar_sources, lkl_ar_sources all confirmed
         # ceiling ~0.349 at iter 31 — no gain over scalp-projected features
