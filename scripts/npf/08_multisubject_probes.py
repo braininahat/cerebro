@@ -82,7 +82,7 @@ def main() -> None:
     parser.add_argument("--min-age", type=float, default=0.0, help="0 = no filter")
     parser.add_argument("--max-age", type=float, default=0.0, help="0 = no filter")
     parser.add_argument("--n-seeds", type=int, default=1, help="Ensemble across N seeds")
-    parser.add_argument("--target", choices=["exp", "residual"], default="exp",
+    parser.add_argument("--target", choices=["exp", "residual", "offset"], default="exp",
                         help="'exp' = raw exponent, 'residual' = after AR(1) subtraction")
     parser.add_argument("--output-metric", choices=["mean_abs_r", "mean_r"], default=None,
                         help="If set, print ONLY the best probe's metric (for autoresearch verify).")
@@ -119,6 +119,7 @@ def main() -> None:
     all_latent = []  # per-subject (T, 1152)
     all_scalp = []   # per-subject (T, 128)
     all_exp = []     # per-subject (T, 128)
+    all_offsets = []  # per-subject (T, 128) — aperiodic offset
     all_sources_list = []  # per-subject (T, 20484)
     subject_names = []
 
@@ -145,6 +146,7 @@ def main() -> None:
         lat = resample_latent(latent_raw, T).astype(np.float32)
         scalp = pair.tribe_scalp[:, :128].astype(np.float32)
         exp = pair.eeg_exponents[:, :128].astype(np.float32)
+        offset = pair.eeg_offsets[:, :128].astype(np.float32) if hasattr(pair, 'eeg_offsets') and pair.eeg_offsets is not None else None
         # Skip subjects with insufficient channels
         if exp.shape[1] != 128 or scalp.shape[1] != 128:
             continue
@@ -155,11 +157,15 @@ def main() -> None:
         def _zs(x):
             return (x - x.mean(0, keepdims=True)) / (x.std(0, keepdims=True) + 1e-8)
         exp = _zs(exp)
+        if offset is not None:
+            offset = _zs(offset)
         scalp = _zs(scalp)
         lat = _zs(lat)
         all_latent.append(lat)
         all_scalp.append(scalp)
         all_exp.append(exp)
+        if offset is not None:
+            all_offsets.append(offset)
         subject_names.append(subj)
         if (i + 1) % 20 == 0:
             dt = time.time() - t0
@@ -303,9 +309,11 @@ def main() -> None:
     results = []
     for name, feats, ptype, kwargs in experiments:
         x_train = assemble(train_idx, feats)
-        y_train = assemble(train_idx, all_exp if args.target == "exp" else all_exp_residual)
+        target_map = {"exp": all_exp, "residual": all_exp_residual, "offset": all_offsets}
+        target_data = target_map[args.target]
+        y_train = assemble(train_idx, target_data)
         x_val = assemble(val_idx, feats)
-        y_val = assemble(val_idx, all_exp if args.target == "exp" else all_exp_residual)
+        y_val = assemble(val_idx, target_data)
 
         # z-score using train stats
         x_mean, x_std = x_train.mean(0), x_train.std(0) + 1e-8
