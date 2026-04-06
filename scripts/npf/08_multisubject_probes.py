@@ -73,7 +73,7 @@ def load_subject_ages() -> dict[str, float]:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--max-subjects", type=int, default=1500)
-    parser.add_argument("--latent-layer", type=int, default=7)
+    parser.add_argument("--latent-layer", type=int, default=6)
     parser.add_argument("--val-frac", type=float, default=0.2)
     parser.add_argument("--max-epochs", type=int, default=100)
     parser.add_argument("--batch-size", type=int, default=128)
@@ -86,6 +86,8 @@ def main() -> None:
                         help="'exp' = raw exponent, 'residual' = after AR(1) subtraction")
     parser.add_argument("--output-metric", choices=["mean_abs_r", "mean_r"], default=None,
                         help="If set, print ONLY the best probe's metric (for autoresearch verify).")
+    parser.add_argument("--time-shift", type=int, default=0,
+                        help="Shift TRIBE latents forward by N timesteps (compensate HRF lag). 0=no shift.")
     args = parser.parse_args()
 
     L.seed_everything(args.seed)
@@ -101,6 +103,9 @@ def main() -> None:
     print("Loading latents...")
     ld = np.load(LATENT_CACHE, allow_pickle=True)
     latent_raw = ld[f"latent_{args.latent_layer}"]  # (T_lat, 1152)
+    if args.time_shift > 0:
+        print(f"Applying TRIBE time-shift: {args.time_shift} timesteps forward (HRF lag compensation)")
+        latent_raw = latent_raw[args.time_shift:]
 
     # Enumerate subjects
     subjects = find_subjects()[:args.max_subjects]
