@@ -86,6 +86,8 @@ def main() -> None:
                         help="'exp' = raw exponent, 'residual' = after AR(1) subtraction")
     parser.add_argument("--output-metric", choices=["mean_abs_r", "mean_r"], default=None,
                         help="If set, print ONLY the best probe's metric (for autoresearch verify).")
+    parser.add_argument("--time-shift", type=int, default=0,
+                        help="Shift TRIBE latents forward by N timesteps (compensate HRF lag).")
     args = parser.parse_args()
 
     L.seed_everything(args.seed)
@@ -101,6 +103,9 @@ def main() -> None:
     print("Loading latents...")
     ld = np.load(LATENT_CACHE, allow_pickle=True)
     latent_raw = ld[f"latent_{args.latent_layer}"]  # (T_lat, 1152)
+    if args.time_shift > 0:
+        print(f"TRIBE time-shift: {args.time_shift} steps forward (HRF lag compensation)")
+        latent_raw = latent_raw[args.time_shift:]
 
     # Enumerate subjects
     subjects = find_subjects()[:args.max_subjects]
