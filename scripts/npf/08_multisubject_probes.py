@@ -77,7 +77,7 @@ def main() -> None:
     parser.add_argument("--val-frac", type=float, default=0.2)
     parser.add_argument("--max-epochs", type=int, default=100)
     parser.add_argument("--batch-size", type=int, default=128)
-    parser.add_argument("--lr", type=float, default=3e-3)
+    parser.add_argument("--lr", type=float, default=1e-3)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--min-age", type=float, default=0.0, help="0 = no filter")
     parser.add_argument("--max-age", type=float, default=0.0, help="0 = no filter")
